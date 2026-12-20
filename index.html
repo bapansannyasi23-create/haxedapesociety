@@ -3,154 +3,272 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HAXED APE SOCIETY | WAX NFT Card Game</title>
+  <title>HAXED APE SOCIETY | Own • Battle • Earn on WAX</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Chakra+Petch:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
   <style>
-    body { font-family: 'Plus Jakarta Sans', sans-serif; background: #030e08; color: #f1f5f9; overflow-x: hidden; }
+    body { font-family: 'Plus Jakarta Sans', sans-serif; background: #020c06; color: #f1f5f9; overflow-x: hidden; }
     .font-comic { font-family: 'Bangers', cursive; letter-spacing: 1.5px; }
     .font-tech { font-family: 'Chakra Petch', sans-serif; }
     .wood-plank {
-      background: linear-gradient(180deg, #8b4513 0%, #5c2b09 100%);
+      background: linear-gradient(180deg, #8b4513 0%, #4e2207 100%);
       border: 2px solid #b46528;
-      box-shadow: 0 10px 24px rgba(0,0,0,0.65), inset 0 2px 0 rgba(255,255,255,0.18);
-      transform: rotate(-2deg);
+      box-shadow: 0 10px 24px rgba(0,0,0,0.75), inset 0 2px 0 rgba(255,255,255,0.2);
+      transform: rotate(-2.5deg);
     }
     .btn-lime {
-      background: linear-gradient(180deg, #bef264 0%, #84cc16 100%);
-      color: #05160a;
-      box-shadow: 0 4px 18px rgba(132, 204, 22, 0.45);
+      background: linear-gradient(180deg, #d9f99d 0%, #84cc16 100%);
+      color: #041409;
+      box-shadow: 0 4px 20px rgba(132, 204, 22, 0.5);
       transition: all 0.2s ease;
     }
-    .btn-lime:hover { transform: translateY(-1px); box-shadow: 0 6px 24px rgba(163, 230, 53, 0.7); }
-    .card-panel { background: linear-gradient(160deg, rgba(10, 34, 21, 0.92), rgba(4, 16, 10, 0.96)); border: 1px solid rgba(163, 230, 53, 0.22); }
+    .btn-lime:hover { transform: translateY(-2px); box-shadow: 0 6px 28px rgba(163, 230, 53, 0.8); }
+    .card-panel {
+      background: linear-gradient(160deg, rgba(7, 29, 18, 0.9), rgba(3, 14, 8, 0.96));
+      border: 1px solid rgba(163, 230, 53, 0.26);
+    }
   </style>
 </head>
 <body>
 
   <!-- NAVBAR -->
-  <header class="sticky top-0 z-40 bg-[#020a05]/95 backdrop-blur-md border-b border-lime-500/20">
+  <header class="sticky top-0 z-40 bg-[#020a05]/95 backdrop-blur-md border-b border-lime-500/25">
     <div class="max-w-7xl mx-auto px-5 py-2.5 flex items-center justify-between gap-3">
-      <a href="#home" class="flex items-center gap-3">
-        <div id="nav-ape" class="w-10 h-10 rounded-full border-2 border-lime-400 overflow-hidden bg-emerald-950 shrink-0"></div>
+      <a href="#home" class="flex items-center gap-2.5">
+        <div id="nav-logo" class="w-11 h-11 rounded-full border-2 border-lime-400 overflow-hidden bg-[#062817] shrink-0 shadow-[0_0_12px_rgba(163,230,53,0.4)]"></div>
         <div class="leading-none">
           <span class="font-comic text-2xl text-lime-400 block">HAXED APE</span>
-          <span class="font-tech text-[11px] font-bold text-white tracking-[0.22em] block -mt-0.5">SOCIETY</span>
+          <span class="font-comic text-base text-white tracking-widest block -mt-1">SOCIETY</span>
         </div>
       </a>
 
-      <nav class="hidden md:flex items-center gap-6 font-tech text-sm font-semibold text-gray-300">
+      <nav class="hidden lg:flex items-center gap-7 font-tech text-sm font-semibold text-gray-200">
         <a href="#home" class="text-lime-400 border-b-2 border-lime-400 pb-0.5">Home</a>
-        <a href="#collection" class="hover:text-lime-400">NFT Collection</a>
-        <a href="#vault" class="hover:text-lime-400">Deck & Staking</a>
-        <a href="#arena" class="hover:text-lime-400">Arena</a>
-        <a href="#leaderboard" class="hover:text-lime-400">Leaderboard</a>
+        <a href="#arena" class="hover:text-lime-400 transition">Game</a>
+        <a href="#collection" class="hover:text-lime-400 transition">NFT Collection</a>
+        <a href="#vault" class="hover:text-lime-400 transition">Vault & Staking</a>
+        <a href="#leaderboard" class="hover:text-lime-400 transition">Leaderboard</a>
+        <a href="#community" class="hover:text-lime-400 transition">About</a>
       </nav>
 
-      <div class="flex items-center gap-2.5">
+      <div class="flex items-center gap-3">
         <div class="hidden sm:block text-right bg-emerald-950/90 border border-lime-500/35 px-3 py-1 rounded-lg text-[11px] font-tech">
-          <span class="text-gray-400 block leading-tight">Chain: <b id="chain-wax" class="text-white">...</b> | Game: <b id="nav-bal" class="text-lime-400">0.00 WAX</b></span>
+          <span class="text-gray-400 block">Chain: <b id="chain-wax" class="text-white">...</b> | Earned: <b id="nav-bal" class="text-lime-400">0.00 WAX</b></span>
         </div>
-        <button onclick="openWalletModal()" class="px-4 py-1.5 rounded-lg border-2 border-lime-400 bg-lime-400/10 hover:bg-lime-400 hover:text-black text-lime-300 font-tech font-bold text-xs sm:text-sm transition flex items-center gap-2">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2h14a2 2 0 002-2v-5zm0 0h-5a2 2 0 100 4h5v-4z"/></svg>
-          <span id="wallet-btn">m1yqy.wam</span>
-        </button>
+        <div class="text-center">
+          <button onclick="openWalletModal()" class="px-4 py-1.5 rounded-lg border-2 border-lime-400 bg-lime-400/10 hover:bg-lime-400 hover:text-black text-lime-300 font-tech font-bold text-xs sm:text-sm transition flex items-center gap-2">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2h14a2 2 0 002-2v-5zm0 0h-5a2 2 0 100 4h5v-4z"/></svg>
+            <span id="wallet-btn">m1yqy.wam</span>
+          </button>
+          <span class="text-[9px] text-gray-400 font-tech block mt-0.5 tracking-wider">WAX Cloud Wallet</span>
+        </div>
       </div>
     </div>
   </header>
 
-  <!-- 1. HERO SECTION -->
-  <section id="home" class="relative border-b border-lime-500/25 overflow-hidden bg-[#041b10]">
-    <svg viewBox="0 0 1440 480" preserveAspectRatio="xMidYMid slice" class="absolute inset-0 w-full h-full pointer-events-none">
-      <defs><linearGradient id="jSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0d9488"/><stop offset="55%" stop-color="#065f46"/><stop offset="100%" stop-color="#022c22"/></linearGradient></defs>
-      <rect width="1440" height="480" fill="url(#jSky)"/>
-      <circle cx="720" cy="180" r="210" fill="#bef264" opacity="0.16"/>
-      <g fill="#043927" opacity="0.85">
-        <rect x="200" y="300" width="210" height="180"/><rect x="235" y="265" width="140" height="35"/><rect x="270" y="232" width="70" height="33"/>
-        <rect x="1020" y="290" width="210" height="190"/><rect x="1055" y="255" width="140" height="35"/><rect x="1090" y="222" width="70" height="33"/>
+  <!-- 1. HERO SECTION (CUSTOM JUNGLE TEMPLE & KING APE ARTWORK) -->
+  <section id="home" class="relative border-b-2 border-lime-500/30 overflow-hidden bg-[#041d11]">
+    <!-- Lush 2D Jungle & Mayan Ruins Backdrop -->
+    <svg viewBox="0 0 1440 500" preserveAspectRatio="xMidYMid slice" class="absolute inset-0 w-full h-full pointer-events-none">
+      <defs>
+        <linearGradient id="skyG" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0ea5e9" stop-opacity="0.45"/><stop offset="45%" stop-color="#059669" stop-opacity="0.55"/><stop offset="100%" stop-color="#022c22"/></linearGradient>
+        <radialGradient id="sunG" cx="50%" cy="35%" r="45%"><stop offset="0%" stop-color="#d9f99d" stop-opacity="0.35"/><stop offset="100%" stop-color="#065f46" stop-opacity="0"/></radialGradient>
+      </defs>
+      <rect width="1440" height="500" fill="#032619"/>
+      <rect width="1440" height="500" fill="url(#skyG)"/>
+      <rect width="1440" height="500" fill="url(#sunG)"/>
+      <!-- Jungle Canopy Hills -->
+      <path d="M0,330 Q220,230 460,320 T960,300 T1440,340 L1440,500 L0,500 Z" fill="#064e3b" opacity="0.75"/>
+      <!-- Stepped Mayan Pyramids -->
+      <g fill="#043828" stroke="#0f766e" stroke-width="1.5" opacity="0.9">
+        <polygon points="190,500 245,330 415,330 470,500"/><rect x="260" y="290" width="140" height="40"/><rect x="290" y="254" width="80" height="36"/><rect x="312" y="226" width="36" height="28"/>
+        <polygon points="970,500 1025,315 1195,315 1250,500"/><rect x="1040" y="275" width="140" height="40"/><rect x="1070" y="240" width="80" height="35"/><rect x="1092" y="212" width="36" height="28"/>
       </g>
-      <path d="M0,0 C110,40 120,160 25,220 C80,140 50,70 0,55 Z" fill="#166534"/>
-      <path d="M1440,0 C1330,40 1320,160 1415,220 C1360,140 1390,70 1440,55 Z" fill="#166534"/>
-      <rect width="1440" height="480" fill="rgba(2, 14, 8, 0.42)"/>
+      <!-- Hanging Vines & Palm Fronds Framing Edges -->
+      <g fill="#15803d" opacity="0.9">
+        <path d="M0,0 C140,35 160,150 35,215 C95,135 65,70 0,55 Z"/>
+        <path d="M0,155 C165,195 175,330 45,420 C115,315 80,230 0,215 Z"/>
+        <path d="M1440,0 C1300,35 1280,150 1405,215 C1345,135 1375,70 1440,55 Z"/>
+        <path d="M1440,155 C1275,195 1265,330 1395,420 C1325,315 1360,230 1440,215 Z"/>
+      </g>
+      <path d="M120,0 Q135,90 110,170 M1320,0 Q1305,85 1330,165" stroke="#16a34a" stroke-width="3" fill="none" opacity="0.6"/>
+      <rect width="1440" height="500" fill="rgba(2, 12, 6, 0.35)"/>
     </svg>
 
-    <div class="max-w-7xl mx-auto px-6 py-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
+    <div class="max-w-7xl mx-auto px-6 py-10 md:py-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
+      <!-- Left Content -->
       <div class="lg:col-span-4 space-y-4">
-        <span class="inline-block px-3 py-1 rounded-full bg-lime-400/15 border border-lime-400/40 text-lime-300 font-tech text-xs">
-          Live on WAX Mainnet • ID: <b>doodlemaster</b>
-        </span>
-        <h1 class="font-comic text-6xl md:text-[66px] leading-[0.88] drop-shadow-[0_6px_14px_rgba(0,0,0,0.85)]">
+        <h1 class="font-comic text-6xl md:text-[70px] leading-[0.88] drop-shadow-[0_6px_14px_rgba(0,0,0,0.95)]">
           <span class="text-lime-400 block -rotate-2">HAXED APE</span>
           <span class="text-white block">SOCIETY</span>
         </h1>
-        <p class="font-tech text-base tracking-[0.22em] text-lime-300 font-bold">OWN • BATTLE • EARN</p>
-        <p class="text-gray-200 text-sm leading-relaxed">
-          The ultimate 2D NFT card game on WAX. Use your <b>Haxed Ape Society</b> NFTs to build a 3-Card Deck, stake in the Vault, and earn WAX rewards!
+        <p class="font-tech text-base md:text-lg tracking-[0.22em] text-lime-300 font-bold">OWN • BATTLE • EARN</p>
+        <p class="text-gray-100 text-sm leading-relaxed drop-shadow">
+          The ultimate 2D NFT card gaming experience on WAX. Collect your Haxed Apes, build a 3-Card Deck, battle players, and earn real rewards!
         </p>
         <div class="flex flex-wrap gap-3 pt-1">
-          <button onclick="openGameModal()" class="btn-lime px-6 py-2.5 rounded-full font-tech font-bold text-sm">PLAY 3v3 DECK</button>
-          <a href="#vault" class="px-5 py-2.5 rounded-full border border-lime-400/60 bg-black/50 hover:bg-lime-400/15 text-white font-tech font-bold text-sm transition">MY NFT VAULT</a>
+          <button onclick="openGameModal()" class="btn-lime px-6 py-2.5 rounded-full font-tech font-bold text-sm flex items-center gap-2">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M6 9a5 5 0 00-5 5v2a3 3 0 005.2 2l2.1-2h7.4l2.1 2A3 3 0 0023 16v-2a5 5 0 00-5-5H6zm2 2h2v2h2v2h-2v2H8v-2H6v-2h2v-2zm8.5 1a1.5 1.5 0 110 3 1.5 1.5 0 010-3zm3 2a1.5 1.5 0 110 3 1.5 1.5 0 010-3z"/></svg>
+            PLAY NOW
+          </button>
+          <a href="#collection" class="px-5 py-2.5 rounded-full border border-lime-400/70 bg-black/55 hover:bg-lime-400/15 text-white font-tech font-bold text-sm transition flex items-center gap-2">
+            <svg class="w-4 h-4 text-lime-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+            EXPLORE NFTs
+          </a>
         </div>
       </div>
 
+      <!-- Center Custom Hero King Ape Artwork -->
       <div class="lg:col-span-4 flex justify-center">
-        <div id="hero-ape" class="w-64 h-64 md:w-72 md:h-72 rounded-3xl border-2 border-lime-400/50 bg-black/40 overflow-hidden drop-shadow-[0_20px_28px_rgba(0,0,0,0.85)] flex items-center justify-center"></div>
+        <div id="hero-ape" class="w-72 h-72 md:w-80 md:h-80 drop-shadow-[0_18px_28px_rgba(0,0,0,0.9)]"></div>
       </div>
 
+      <!-- Right Quote + 3 Features -->
       <div class="lg:col-span-4 space-y-3">
-        <p class="font-comic text-2xl text-lime-400 text-right hidden lg:block leading-tight -rotate-3 mb-2">
+        <p class="font-comic text-2xl text-lime-400 text-right hidden lg:block leading-tight -rotate-3 mb-2 drop-shadow">
           IT'S NOT JUST AN NFT... <span class="text-white block">IT'S A MOVEMENT!</span>
         </p>
-        <div class="card-panel p-3 rounded-xl flex items-center gap-3 backdrop-blur-sm">
-          <div class="w-9 h-9 rounded-lg bg-lime-400/15 border border-lime-400/40 flex items-center justify-center text-lime-400 font-tech font-bold text-xs">API</div>
-          <div><h3 class="font-tech font-bold text-white text-sm">Real AtomicHub Sync</h3><p id="api-status" class="text-xs text-lime-300">Loading Haxed Ape NFTs...</p></div>
+        <div class="card-panel p-3.5 rounded-xl flex items-center gap-3.5 backdrop-blur-sm">
+          <div class="w-10 h-10 rounded-lg bg-lime-400/15 border border-lime-400/45 flex items-center justify-center text-lime-400 shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-6 6"/></svg>
+          </div>
+          <div><h3 class="font-tech font-bold text-white text-sm">NFT Collection</h3><p id="api-status" class="text-xs text-lime-300">Syncing collection...</p></div>
         </div>
-        <div class="card-panel p-3 rounded-xl flex items-center gap-3 backdrop-blur-sm">
-          <div class="w-9 h-9 rounded-lg bg-lime-400/15 border border-lime-400/40 flex items-center justify-center text-lime-400 font-tech font-bold text-xs">3v3</div>
-          <div><h3 class="font-tech font-bold text-white text-sm">3-Card Deck Mode</h3><p class="text-xs text-gray-400">Fight with your owned NFT cards</p></div>
+        <div class="card-panel p-3.5 rounded-xl flex items-center gap-3.5 backdrop-blur-sm">
+          <div class="w-10 h-10 rounded-lg bg-lime-400/15 border border-lime-400/45 flex items-center justify-center text-lime-400 shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14.5 17.5L3 6V3h3l11.5 11.5M19 5L5 19"/></svg>
+          </div>
+          <div><h3 class="font-tech font-bold text-white text-sm">3v3 Battle Arena</h3><p class="text-xs text-gray-300">Fight & Win Real Rewards</p></div>
         </div>
-        <div class="card-panel p-3 rounded-xl flex items-center gap-3 backdrop-blur-sm">
-          <div class="w-9 h-9 rounded-lg bg-lime-400/15 border border-lime-400/40 flex items-center justify-center text-lime-400 font-tech font-bold text-xs">APY</div>
-          <div><h3 class="font-tech font-bold text-white text-sm">Staking Vault</h3><p class="text-xs text-gray-400">Stake NFTs to earn passive WAX</p></div>
+        <div class="card-panel p-3.5 rounded-xl flex items-center gap-3.5 backdrop-blur-sm">
+          <div class="w-10 h-10 rounded-lg bg-lime-400/15 border border-lime-400/45 flex items-center justify-center text-lime-400 shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9 10h6"/></svg>
+          </div>
+          <div><h3 class="font-tech font-bold text-white text-sm">Play-to-Earn & Stake</h3><p class="text-xs text-gray-300">Earn WAX & NFT Rewards</p></div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 2. LIVE ATOMICHUB COLLECTION SHOWCASE -->
-  <section id="collection" class="py-10 border-b border-lime-500/20 bg-[#03130b]">
+  <!-- 2. NFT COLLECTION BAND -->
+  <section id="collection" class="py-10 border-b border-lime-500/25 bg-[#03130b]">
     <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-7 items-center">
       <div class="lg:col-span-3 space-y-3">
         <h2 class="font-comic text-4xl text-white">NFT <span class="text-lime-400">COLLECTION</span></h2>
-        <p class="text-xs text-gray-300 leading-relaxed">
-          Live cards from <b class="text-lime-300">HAXED APE SOCIETY</b> (AtomicHub: <code>doodlemaster</code>). Templates loaded: <b id="tpl-count">0</b>.
+        <p id="filter-note" class="text-xs text-gray-300 leading-relaxed">
+          Discover unique Haxed Ape NFTs with different rarities and special abilities. Active battle cards: <b id="tpl-count">0</b>.
         </p>
-        <button onclick="openAllTemplates()" class="px-5 py-2 rounded-full border border-lime-400/60 text-white font-tech text-xs font-bold hover:bg-lime-400 hover:text-black transition">
-          VIEW ALL NFTs
-        </button>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="openAllTemplates()" class="px-4 py-2 rounded-full border border-lime-400/60 text-white font-tech text-xs font-bold hover:bg-lime-400 hover:text-black transition">VIEW ALL NFTs</button>
+          <button onclick="openPickerModal()" class="px-4 py-2 rounded-full border border-amber-400/70 text-amber-300 font-tech text-xs font-bold hover:bg-amber-400 hover:text-black transition">SELECT GAME CARDS</button>
+        </div>
       </div>
       <div id="cards-row" class="lg:col-span-9 grid grid-cols-2 md:grid-cols-4 gap-4">
-        <div class="col-span-4 text-center py-8 text-xs font-tech text-gray-400">AtomicHub থেকে ছবি লোড হচ্ছে...</div>
+        <div class="col-span-4 text-center py-8 text-xs font-tech text-gray-400">Loading NFT cards from WAX blockchain...</div>
       </div>
     </div>
   </section>
 
-  <!-- 3. WALLET INVENTORY, 3-CARD DECK & STAKING VAULT -->
-  <section id="vault" class="py-12 border-b border-lime-500/20 bg-[#020f08]">
+  <!-- 3. INVENTORY, 3-CARD DECK & STAKING VAULT -->
+  <section id="vault" class="py-12 border-b border-lime-500/25 bg-[#020e07]">
     <div class="max-w-7xl mx-auto px-6 space-y-7">
       <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <h2 class="font-comic text-4xl text-white">WALLET INVENTORY & <span class="text-lime-400">STAKING VAULT</span></h2>
-          <p id="inv-subtitle" class="text-xs text-gray-400 mt-1">ওয়ালেট <b class="text-lime-300">m1yqy.wam</b>-এর আসল NFT-গুলো লোড হচ্ছে...</p>
+          <p id="inv-subtitle" class="text-xs text-gray-400 mt-1">Loading eligible game cards for <b class="text-lime-300">m1yqy.wam</b>...</p>
         </div>
 
         <div class="card-panel rounded-xl px-5 py-3 flex flex-wrap items-center gap-5">
-          <div>
-            <span class="text-[10px] font-tech text-gray-400 uppercase block">Staking Yield</span>
-            <span id="stake-rate" class="font-tech font-bold text-sm text-amber-300">0.00 WAX/min</span>
+          <div><span class="text-[10px] font-tech text-gray-400 uppercase block">Staking Yield</span><span id="stake-rate" class="font-tech font-bold text-sm text-amber-300">0.00 WAX/min</span></div>
+          <div><span class="text-[10px] font-tech text-gray-400 uppercase block">Pending Rewards</span><span id="pending-reward" class="font-tech font-bold text-base text-lime-400">0.0000 WAX</span></div>
+          <button onclick="claimRewards()" class="btn-lime px-4 py-2 rounded-lg font-tech font-bold text-xs">CLAIM WAX</button>
+        </div>
+      </div>
+
+      <div class="card-panel rounded-2xl p-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <h3 class="font-tech font-bold text-base text-lime-300">ACTIVE 3-CARD BATTLE DECK (<span id="deck-count">0</span>/3)</h3>
+          <button onclick="openGameModal()" class="btn-lime px-5 py-1.5 rounded-full font-tech font-bold text-xs">START 3v3 BATTLE →</button>
+        </div>
+        <div id="deck-slots" class="grid grid-cols-1 sm:grid-cols-3 gap-4"></div>
+      </div>
+
+      <div>
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="font-tech font-bold text-sm text-gray-300 uppercase tracking-wider">Eligible Game Cards in <span id="inv-owner" class="text-lime-400">m1yqy.wam</span></h3>
+          <button onclick="openWalletModal()" class="text-xs font-tech text-lime-400 hover:underline">Switch Wallet</button>
+        </div>
+        <div id="inventory-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. BATTLE ARENA BAND (CUSTOM FIGHTING APES, TORCHES & VS SCENE) -->
+  <section id="arena" class="relative py-10 border-b border-lime-500/25 overflow-hidden bg-gradient-to-r from-[#020e07] via-[#0c3b23] to-[#020e07]">
+    <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-7 items-center relative z-10">
+      <div class="lg:col-span-3 space-y-4">
+        <div class="wood-plank px-5 py-3 rounded-lg inline-block relative">
+          <span class="w-2 h-2 rounded-full bg-gray-400 absolute top-1.5 left-1.5"></span>
+          <span class="w-2 h-2 rounded-full bg-gray-400 absolute top-1.5 right-1.5"></span>
+          <h2 class="font-comic text-4xl leading-none text-amber-300">BATTLE<br><span class="text-white">ARENA</span></h2>
+        </div>
+        <p class="text-xs text-gray-200 leading-relaxed">
+          Challenge opponents in 3v3 NFT card battles. Use your Apes' unique powers and skills to climb the leaderboard and earn rewards!
+        </p>
+        <button onclick="openGameModal()" class="btn-lime px-6 py-2.5 rounded-full font-tech font-bold text-sm flex items-center gap-2">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M14.5 17.5L3 6V3h3l11.5 11.5M19 5L5 19"/></svg>
+          ENTER BATTLE
+        </button>
+      </div>
+
+      <!-- Custom 2D Battle Scene Artwork -->
+      <div id="arena-scene" class="lg:col-span-5 rounded-2xl overflow-hidden border border-lime-500/30 bg-black/40 shadow-2xl"></div>
+
+      <!-- Right 4 Highlights -->
+      <div class="lg:col-span-4 space-y-2.5">
+        <div class="card-panel px-4 py-2.5 rounded-xl flex items-center gap-3">
+          <span class="w-8 h-8 rounded-full bg-lime-400/15 border border-lime-400/45 flex items-center justify-center text-lime-400 shrink-0"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14.5 17.5L3 6V3h3l11.5 11.5"/></svg></span>
+          <div><h4 class="font-tech font-bold text-white text-xs">3v3 Card Battles</h4><p class="text-[11px] text-gray-400">Strategic Deck • Real Rewards</p></div>
+        </div>
+        <div class="card-panel px-4 py-2.5 rounded-xl flex items-center gap-3">
+          <span class="w-8 h-8 rounded-full bg-lime-400/15 border border-lime-400/45 flex items-center justify-center text-lime-400 shrink-0"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></span>
+          <div><h4 class="font-tech font-bold text-white text-xs">Rarity Boost</h4><p class="text-[11px] text-gray-400">Use your NFT's special skills</p></div>
+        </div>
+        <div class="card-panel px-4 py-2.5 rounded-xl flex items-center gap-3">
+          <span class="w-8 h-8 rounded-full bg-lime-400/15 border border-lime-400/45 flex items-center justify-center text-lime-400 shrink-0"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M9 11h6"/></svg></span>
+          <div><h4 class="font-tech font-bold text-white text-xs">WAX Rewards</h4><p class="text-[11px] text-gray-400">Get rewarded in WAX tokens</p></div>
+        </div>
+        <div class="card-panel px-4 py-2.5 rounded-xl flex items-center gap-3">
+          <span class="w-8 h-8 rounded-full bg-lime-400/15 border border-lime-400/45 flex items-center justify-center text-lime-400 shrink-0"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 01-10 0V4z"/></svg></span>
+          <div><h4 class="font-tech font-bold text-white text-xs">Seasonal Events</h4><p class="text-[11px] text-gray-400">Special tournaments & prizes</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. HOW TO PLAY | LEADERBOARD | JOIN COMMUNITY -->
+  <section id="howto" class="py-10 bg-[#020c06]">
+    <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <div class="lg:col-span-5 space-y-5">
+        <h3 class="font-comic text-2xl text-white tracking-wider">HOW TO PLAY</h3>
+        <div class="flex items-start justify-between gap-1 text-center">
+          <div class="flex-1">
+            <div class="w-12 h-12 mx-auto rounded-full border-2 border-lime-400 bg-lime-400/10 flex items-center justify-center text-lime-400"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M16 12h2"/></svg></div>
+            <p class="font-tech font-bold text-[11px] text-white mt-2">1. Connect Wallet</p><p class="text-[10px] text-gray-400">Use WAX Wallet to start.</p>
           </div>
-          <div>
-            <span class="text-[10px] font-tech text-gray-400 uppercase block">Pending Rewards</span>
+          <span class="text-lime-400 font-bold mt-3">→</span>
+          <div class="flex-1">
+            <div class="w-12 h-12 mx-auto rounded-full border-2 border-lime-400 bg-lime-400/10 flex items-center justify-center text-lime-400"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6"/></svg></div>
+            <p class="font-tech font-bold text-[11px] text-white mt-2">2. Choose NFTs</p><p class="text-[10px] text-gray-400">Build your 3-card deck.</p>
+          </div>
+          <span class="text-lime-400 font-bold mt-3">→</span>
+          <div class="flex-1">
+            <div class="w-12 h-12 mx-auto rounded-full border-2 border-lime-400 bg-lime-400/10 flex items-center justify-center text-lime-400"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14.5 17.5L3 6V3h3l11.5 11.5M19 5L5 19"/></svg></div>
+            <p class="font-tech font-bold text-[11px] text-white mt-2">3. Battle & Win</p><p class="text-[10px] text-gray-400">Fight and earn rewards.</p>
+          </div>
+          <span class="text-lime-400 font-bold mt-3">→</span>
+          <div class="flex-1">
+            <div class="w-12 h-12 mx-auan class="text-[10px] font-tech text-gray-400 uppercase block">Pending Rewards</span>
             <span id="pending-reward" class="font-tech font-bold text-base text-lime-400">0.0000 WAX</span>
           </div>
           <button onclick="claimRewards()" class="btn-lime px-4 py-2 rounded-lg font-tech font-bold text-xs">CLAIM WAX</button>
