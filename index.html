@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07110d">
+<title>Haxed Ape Society</title>
+<style>
+:root{color-scheme:dark;--bg:#07110d;--panel:#101f18;--line:#254532;--green:#b6ff62;--mint:#7ce5b0;--muted:#a4b7aa}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0%,#1a3a27 0,transparent 40%),var(--bg);color:#f1f7ef;font:16px/1.5 system-ui,Arial,sans-serif}
+main{max-width:1120px;margin:auto;padding:28px 20px 60px}.top{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.brand{font-weight:900;letter-spacing:.08em}.brand span{color:var(--green)}.pill{border:1px solid var(--line);border-radius:99px;padding:8px 13px;color:var(--mint);font-size:12px}
+.hero{padding:70px 0 42px;display:grid;grid-template-columns:1.2fr .8fr;gap:24px;align-items:center}
+h1{font-size:clamp(42px,7vw,76px);line-height:.98;margin:14px 0}.accent{color:var(--green)}p{color:var(--muted)}
+.btn{display:inline-block;background:var(--green);color:#0b160e;padding:13px 18px;border:0;border-radius:12px;font-weight:800;text-decoration:none;cursor:pointer}
+.btn.secondary{background:#1c3425;color:#eaffdf;border:1px solid var(--line)}.hero-art{min-height:290px;border:1px solid var(--line);border-radius:26px;background:linear-gradient(145deg,#1a3825,#0b1710);display:grid;place-items:center;font-size:112px;box-shadow:0 20px 70px #0008}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px}.card{background:#0e1b14;border:1px solid var(--line);border-radius:18px;padding:20px}.card h3{margin:0 0 8px}.muted{color:var(--muted);font-size:14px}.section{margin-top:40px}.section h2{font-size:26px}
+input{width:100%;background:#08120c;border:1px solid var(--line);border-radius:10px;padding:12px;color:white;margin:8px 0 12px}
+#result{white-space:pre-wrap;overflow-wrap:anywhere;color:var(--mint);font-size:14px;margin-top:14px}
+footer{margin-top:50px;border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font-size:12px}
+@media(max-width:720px){.hero{grid-template-columns:1fr;padding-top:42px}.hero-art{min-height:180px;font-size:76px}.grid{grid-template-columns:1fr}.top{align-items:flex-start;flex-direction:column}}
+</style>
+</head>
+<body>
+<main>
+<header class="top"><div class="brand">HAXED <span>APE SOCIETY</span></div><div class="pill">WAX MAINNET · NFT BATTLE</div></header>
+<section class="hero">
+<div><div class="pill">OWN YOUR NFT. ENTER THE ARENA.</div><h1>THE JUNGLE<br><span class="accent">AWAITS.</span></h1>
+<p>Connect your WAX account, verify your Doodlemaster NFT collection, and prepare for competitive battles. Rewards remain disabled until security checks are complete.</p>
+<a class="btn" href="#verify">CHECK NFT OWNERSHIP</a></div>
+<div class="hero-art" aria-label="Ape emblem">🦍</div>
+</section>
+<section class="section"><h2>Enter the ecosystem</h2><div class="grid">
+<article class="card"><h3>01 · WAX Identity</h3><p class="muted">Wallet connection and signed login are the next integration step. Never share your recovery phrase.</p></article>
+<article class="card"><h3>02 · NFT Verification</h3><p class="muted">Read-only ownership check against WAX AtomicAssets for collection <b>doodlemaster</b>.</p></article>
+<article class="card"><h3>03 · Battle & Rewards</h3><p class="muted">Battle simulation, anti-cheat validation, and payouts are not enabled in this starter.</p></article>
+</div></section>
+<section class="section card" id="verify"><h2>Check your Doodlemaster NFTs</h2><p class="muted">Enter your public WAX account name (not a password or private key).</p>
+<label for="account">WAX account</label><input id="account" maxlength="13" placeholder="example.wam" autocomplete="off">
+<button class="btn" id="check">Verify NFT ownership</button><div id="result" role="status" aria-live="polite"></div>
+</section>
+<footer>Haxed Ape Society · WAX Mainnet · Read-only NFT verification prototype. No token payouts are active.</footer>
+</main>
+<script>
+const API_BASE = "https://REPLACE-WITH-YOUR-WORKER.workers.dev";
+const button=document.getElementById("check"),result=document.getElementById("result");
+button.addEventListener("click",async()=>{
+ const owner=document.getElementById("account").value.trim();
+ if(!/^[a-z1-5.]{1,13}$/.test(owner)){result.textContent="Enter a valid public WAX account name.";return;}
+ if(API_BASE.includes("REPLACE-WITH")){result.textContent="API is not connected yet. Deploy the Worker and set API_BASE in index.html.";return;}
+ button.disabled=true;result.textContent="Checking WAX Mainnet…";
+ try{const r=await fetch(`${API_BASE}/api/nfts?owner=${encodeURIComponent(owner)}`);const j=await r.json();if(!r.ok)throw new Error(j.error||"Request failed");
+ result.textContent=j.data.length?`Verified ${j.data.length} NFT(s) in doodlemaster collection.\n`+j.data.map(a=>`Asset #${a.asset_id} · Template ${a.template?.template_id??"—"}`).join("\n"):"No NFTs from doodlemaster were found for this account.";
+ }catch(e){result.textContent=`Verification error: ${e.message}`;}finally{button.disabled=false;}
+});
+</script>
+</body></html>
