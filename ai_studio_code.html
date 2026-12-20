@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Haxed Society - WAX Reward</title>
+  <style>
+    * { box-sizing: border-box; font-family: Arial, sans-serif; }
+    body {
+      background: #0f172a;
+      color: #f8fafc;
+      margin: 0;
+      padding: 20px 14px;
+      display: flex;
+      justify-content: center;
+    }
+    .container {
+      max-width: 720px;
+      width: 100%;
+      background: #1e293b;
+      padding: 20px;
+      border-radius: 14px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+    }
+    h1 { margin-top: 0; color: #f59e0b; text-align: center; font-size: 22px; }
+    .input-row {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    input {
+      width: 100%;
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid #334155;
+      background: #0f172a;
+      color: #fff;
+      font-size: 16px;
+    }
+    button {
+      padding: 12px 18px;
+      border: none;
+      border-radius: 8px;
+      background: #f59e0b;
+      color: #0f172a;
+      font-weight: bold;
+      cursor: pointer;
+      font-size: 15px;
+    }
+    .status {
+      padding: 12px;
+      border-radius: 8px;
+      margin-bottom: 16px;
+      display: none;
+      word-break: break-all;
+      font-size: 14px;
+    }
+    .status.error { display: block; background: #7f1d1d; color: #fecaca; }
+    .status.success { display: block; background: #14532d; color: #bbf7d0; }
+    .status.info { display: block; background: #1e3a8a; color: #bfdbfe; }
+    .nft-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 12px;
+    }
+    .nft-card {
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 10px;
+      padding: 10px;
+      text-align: center;
+    }
+    .nft-card img {
+      width: 100%;
+      height: 140px;
+      object-fit: cover;
+      border-radius: 8px;
+      background: #1e293b;
+    }
+    .nft-name { font-weight: bold; margin: 8px 0 4px; font-size: 14px; }
+    .nft-id { color: #94a3b8; font-size: 12px; margin-bottom: 10px; }
+    .claim-btn { width: 100%; background: #10b981; color: #fff; }
+    a { color: #38bdf8; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>WAX NFT Victory Reward</h1>
+    <p style="text-align:center; color:#cbd5e1; font-size:14px;">
+      Collection: <b>haxedapes123</b> | Reward: <b>0.25 WAX</b>
+    </p>
+
+    <div class="input-row">
+      <input type="text" id="accountInput" placeholder="Tomar WAX account likho (jemon: abcde.wam)" />
+      <button onclick="loadNFTs()">Load My NFTs</button>
+    </div>
+
+    <div id="statusBox" class="status"></div>
+    <div id="nftList" class="nft-grid"></div>
+  </div>
+
+  <script>
+    const COLLECTION = 'haxedapes123';
+
+    // Backend server Render/Railway-te host korar por tar URL ekhane bosabe:
+    const BACKEND_URL = 'https://tomar-backend-url.onrender.com';
+
+    function showStatus(msg, type = 'info') {
+      const box = document.getElementById('statusBox');
+      box.className = 'status ' + type;
+      box.innerHTML = msg;
+    }
+
+    async function loadNFTs() {
+      const account = document.getElementById('accountInput').value.trim();
+      const nftList = document.getElementById('nftList');
+      nftList.innerHTML = '';
+
+      if (!account) {
+        return showStatus('Age tomar WAX account name likho!', 'error');
+      }
+
+      showStatus('NFTs load hocche...', 'info');
+
+      try {
+        const res = await fetch(
+          `https://wax.api.atomicassets.io/atomicassets/v1/assets?owner=${encodeURIComponent(account)}&collection_name=${COLLECTION}&limit=20`
+        );
+        const data = await res.json();
+
+        if (!data.success || !data.data.length) {
+          return showStatus(`"${account}" account-e "${COLLECTION}" collection-er kono NFT pawa jayni.`, 'error');
+        }
+
+        document.getElementById('statusBox').style.display = 'none';
+
+        data.data.forEach((asset) => {
+          const imgHash = asset.data?.img || '';
+          const imgUrl = imgHash.startsWith('http')
+            ? imgHash
+            : imgHash
+              ? `https://ipfs.io/ipfs/${imgHash}`
+              : '';
+
+          const card = document.createElement('div');
+          card.className = 'nft-card';
+          card.innerHTML = `
+            ${imgUrl ? `<img src="${imgUrl}" alt="NFT" />` : '<div style="height:140px;display:flex;align-items:center;justify-content:center;color:#64748b;">No Image</div>'}
+            <div class="nft-name">${asset.name || 'Unnamed NFT'}</div>
+            <div class="nft-id">ID: #${asset.asset_id}</div>
+            <button class="claim-btn" onclick="claimReward('${account}', '${asset.asset_id}', this)">
+              Claim 0.25 WAX
+            </button>
+          `;
+          nftList.appendChild(card);
+        });
+      } catch (err) {
+        showStatus('NFT fetch korte somossa hoyeche: ' + err.message, 'error');
+      }
+    }
+
+    async function claimReward(account, assetId, btn) {
+      btn.disabled = true;
+      btn.innerText = 'Claiming...';
+      showStatus('Reward pathano hocche...', 'info');
+
+      try {
+        const res = await fetch(`${BACKEND_URL}/api/claim-reward`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ account, assetId }),
+        });
+
+        const result = await res.json();
+
+        if (!res.ok) {
+          showStatus(result.error || 'Claim failed!', 'error');
+          btn.disabled = false;
+          btn.innerText = 'Claim 0.25 WAX';
+          return;
+        }
+
+        showStatus(
+          `Success! 0.25 WAX pathano hoyeche.<br>TX ID: <a href="https://waxblock.io/transaction/${result.txId}" target="_blank">${result.txId}</a>`,
+          'success'
+        );
+        btn.innerText = 'Claimed!';
+      } catch (err) {
+        showStatus('Backend server connect hoyni! Age server.js Render/Railway-te host koro.', 'error');
+        btn.disabled = false;
+        btn.innerText = 'Claim 0.25 WAX';
+      }
+    }
+  </script>
+</body>
+</html>
