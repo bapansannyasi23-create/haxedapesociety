@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HAXED APE SOCIETY | 3v3 Card Battle & Staking</title>
+  <title>HAXED APE SOCIETY | WAX NFT Card Game</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Chakra+Petch:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
   <style>
@@ -23,17 +23,14 @@
       transition: all 0.2s ease;
     }
     .btn-lime:hover { transform: translateY(-1px); box-shadow: 0 6px 24px rgba(163, 230, 53, 0.7); }
-    .card-panel {
-      background: linear-gradient(160deg, rgba(10, 34, 21, 0.92), rgba(4, 16, 10, 0.96));
-      border: 1px solid rgba(163, 230, 53, 0.22);
-    }
+    .card-panel { background: linear-gradient(160deg, rgba(10, 34, 21, 0.92), rgba(4, 16, 10, 0.96)); border: 1px solid rgba(163, 230, 53, 0.22); }
   </style>
 </head>
 <body>
 
   <!-- NAVBAR -->
   <header class="sticky top-0 z-40 bg-[#020a05]/95 backdrop-blur-md border-b border-lime-500/20">
-    <div class="max-w-7xl mx-auto px-5 py-2.5 flex items-center justify-between">
+    <div class="max-w-7xl mx-auto px-5 py-2.5 flex items-center justify-between gap-3">
       <a href="#home" class="flex items-center gap-3">
         <div id="nav-ape" class="w-10 h-10 rounded-full border-2 border-lime-400 overflow-hidden bg-emerald-950 shrink-0"></div>
         <div class="leading-none">
@@ -44,23 +41,20 @@
 
       <nav class="hidden md:flex items-center gap-6 font-tech text-sm font-semibold text-gray-300">
         <a href="#home" class="text-lime-400 border-b-2 border-lime-400 pb-0.5">Home</a>
-        <a href="#collection" class="hover:text-lime-400">Collection</a>
+        <a href="#collection" class="hover:text-lime-400">NFT Collection</a>
         <a href="#vault" class="hover:text-lime-400">Deck & Staking</a>
         <a href="#arena" class="hover:text-lime-400">Arena</a>
         <a href="#leaderboard" class="hover:text-lime-400">Leaderboard</a>
       </nav>
 
-      <div class="flex items-center gap-3">
-        <div class="hidden sm:flex items-center gap-2 bg-emerald-950/90 border border-lime-500/35 px-3 py-1.5 rounded-lg text-xs font-tech">
-          <span class="text-gray-400">Wallet:</span>
-          <span id="nav-bal" class="text-lime-400 font-bold">0.00 WAX</span>
+      <div class="flex items-center gap-2.5">
+        <div class="hidden sm:block text-right bg-emerald-950/90 border border-lime-500/35 px-3 py-1 rounded-lg text-[11px] font-tech">
+          <span class="text-gray-400 block leading-tight">Chain: <b id="chain-wax" class="text-white">...</b> | Game: <b id="nav-bal" class="text-lime-400">0.00 WAX</b></span>
         </div>
-        <div class="text-center">
-          <button onclick="toggleWallet()" class="px-4 py-1.5 rounded-lg border-2 border-lime-400 bg-lime-400/10 hover:bg-lime-400 hover:text-black text-lime-300 font-tech font-bold text-xs sm:text-sm transition flex items-center gap-2">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2h14a2 2 0 002-2v-5zm0 0h-5a2 2 0 100 4h5v-4z"/></svg>
-            <span id="wallet-btn">Connect Wallet</span>
-          </button>
-        </div>
+        <button onclick="openWalletModal()" class="px-4 py-1.5 rounded-lg border-2 border-lime-400 bg-lime-400/10 hover:bg-lime-400 hover:text-black text-lime-300 font-tech font-bold text-xs sm:text-sm transition flex items-center gap-2">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2h14a2 2 0 002-2v-5zm0 0h-5a2 2 0 100 4h5v-4z"/></svg>
+          <span id="wallet-btn">m1yqy.wam</span>
+        </button>
       </div>
     </div>
   </header>
@@ -68,9 +62,7 @@
   <!-- 1. HERO SECTION -->
   <section id="home" class="relative border-b border-lime-500/25 overflow-hidden bg-[#041b10]">
     <svg viewBox="0 0 1440 480" preserveAspectRatio="xMidYMid slice" class="absolute inset-0 w-full h-full pointer-events-none">
-      <defs>
-        <linearGradient id="jSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0d9488"/><stop offset="55%" stop-color="#065f46"/><stop offset="100%" stop-color="#022c22"/></linearGradient>
-      </defs>
+      <defs><linearGradient id="jSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0d9488"/><stop offset="55%" stop-color="#065f46"/><stop offset="100%" stop-color="#022c22"/></linearGradient></defs>
       <rect width="1440" height="480" fill="url(#jSky)"/>
       <circle cx="720" cy="180" r="210" fill="#bef264" opacity="0.16"/>
       <g fill="#043927" opacity="0.85">
@@ -84,22 +76,25 @@
 
     <div class="max-w-7xl mx-auto px-6 py-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
       <div class="lg:col-span-4 space-y-4">
+        <span class="inline-block px-3 py-1 rounded-full bg-lime-400/15 border border-lime-400/40 text-lime-300 font-tech text-xs">
+          Live on WAX Mainnet • ID: <b>doodlemaster</b>
+        </span>
         <h1 class="font-comic text-6xl md:text-[66px] leading-[0.88] drop-shadow-[0_6px_14px_rgba(0,0,0,0.85)]">
           <span class="text-lime-400 block -rotate-2">HAXED APE</span>
           <span class="text-white block">SOCIETY</span>
         </h1>
         <p class="font-tech text-base tracking-[0.22em] text-lime-300 font-bold">OWN • BATTLE • EARN</p>
         <p class="text-gray-200 text-sm leading-relaxed">
-          Build your 3-Card NFT Deck, stake your Apes in the Jungle Vault for passive WAX, and dominate the 3v3 Card Battle Arena!
+          The ultimate 2D NFT card game on WAX. Use your <b>Haxed Ape Society</b> NFTs to build a 3-Card Deck, stake in the Vault, and earn WAX rewards!
         </p>
         <div class="flex flex-wrap gap-3 pt-1">
           <button onclick="openGameModal()" class="btn-lime px-6 py-2.5 rounded-full font-tech font-bold text-sm">PLAY 3v3 DECK</button>
-          <a href="#vault" class="px-5 py-2.5 rounded-full border border-lime-400/60 bg-black/50 hover:bg-lime-400/15 text-white font-tech font-bold text-sm transition">INVENTORY & STAKE</a>
+          <a href="#vault" class="px-5 py-2.5 rounded-full border border-lime-400/60 bg-black/50 hover:bg-lime-400/15 text-white font-tech font-bold text-sm transition">MY NFT VAULT</a>
         </div>
       </div>
 
       <div class="lg:col-span-4 flex justify-center">
-        <div id="hero-ape" class="w-64 h-64 md:w-76 md:h-76 drop-shadow-[0_20px_28px_rgba(0,0,0,0.85)]"></div>
+        <div id="hero-ape" class="w-64 h-64 md:w-72 md:h-72 rounded-3xl border-2 border-lime-400/50 bg-black/40 overflow-hidden drop-shadow-[0_20px_28px_rgba(0,0,0,0.85)] flex items-center justify-center"></div>
       </div>
 
       <div class="lg:col-span-4 space-y-3">
@@ -107,47 +102,48 @@
           IT'S NOT JUST AN NFT... <span class="text-white block">IT'S A MOVEMENT!</span>
         </p>
         <div class="card-panel p-3 rounded-xl flex items-center gap-3 backdrop-blur-sm">
-          <div class="w-9 h-9 rounded-lg bg-lime-400/15 border border-lime-400/40 flex items-center justify-center text-lime-400 font-tech font-bold">3v3</div>
-          <div><h3 class="font-tech font-bold text-white text-sm">3-Card Deck Mode</h3><p class="text-xs text-gray-400">Build a 3-Ape squad & switch mid-fight</p></div>
+          <div class="w-9 h-9 rounded-lg bg-lime-400/15 border border-lime-400/40 flex items-center justify-center text-lime-400 font-tech font-bold text-xs">API</div>
+          <div><h3 class="font-tech font-bold text-white text-sm">Real AtomicHub Sync</h3><p id="api-status" class="text-xs text-lime-300">Loading Haxed Ape NFTs...</p></div>
         </div>
         <div class="card-panel p-3 rounded-xl flex items-center gap-3 backdrop-blur-sm">
-          <div class="w-9 h-9 rounded-lg bg-lime-400/15 border border-lime-400/40 flex items-center justify-center text-lime-400 font-tech font-bold">APY</div>
-          <div><h3 class="font-tech font-bold text-white text-sm">Jungle Staking Vault</h3><p class="text-xs text-gray-400">Stake NFTs to earn passive WAX</p></div>
+          <div class="w-9 h-9 rounded-lg bg-lime-400/15 border border-lime-400/40 flex items-center justify-center text-lime-400 font-tech font-bold text-xs">3v3</div>
+          <div><h3 class="font-tech font-bold text-white text-sm">3-Card Deck Mode</h3><p class="text-xs text-gray-400">Fight with your owned NFT cards</p></div>
         </div>
         <div class="card-panel p-3 rounded-xl flex items-center gap-3 backdrop-blur-sm">
-          <div class="w-9 h-9 rounded-lg bg-lime-400/15 border border-lime-400/40 flex items-center justify-center text-lime-400 font-tech font-bold">WAX</div>
-          <div><h3 class="font-tech font-bold text-white text-sm">Play-to-Earn Rewards</h3><p class="text-xs text-gray-400">Earn WAX from battles & staking</p></div>
+          <div class="w-9 h-9 rounded-lg bg-lime-400/15 border border-lime-400/40 flex items-center justify-center text-lime-400 font-tech font-bold text-xs">APY</div>
+          <div><h3 class="font-tech font-bold text-white text-sm">Staking Vault</h3><p class="text-xs text-gray-400">Stake NFTs to earn passive WAX</p></div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 2. NFT COLLECTION SHOWCASE -->
+  <!-- 2. LIVE ATOMICHUB COLLECTION SHOWCASE -->
   <section id="collection" class="py-10 border-b border-lime-500/20 bg-[#03130b]">
     <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-7 items-center">
       <div class="lg:col-span-3 space-y-3">
         <h2 class="font-comic text-4xl text-white">NFT <span class="text-lime-400">COLLECTION</span></h2>
         <p class="text-xs text-gray-300 leading-relaxed">
-          4 Rarity Tiers with different Attack, HP, and Staking yields. Collect them all to build an unstoppable 3-card deck!
+          Live cards from <b class="text-lime-300">HAXED APE SOCIETY</b> (AtomicHub: <code>doodlemaster</code>). Templates loaded: <b id="tpl-count">0</b>.
         </p>
-        <a href="#vault" class="inline-block px-5 py-2 rounded-full border border-lime-400/60 text-white font-tech text-xs font-bold hover:bg-lime-400 hover:text-black transition">
-          MANAGE MY DECK
-        </a>
+        <button onclick="openAllTemplates()" class="px-5 py-2 rounded-full border border-lime-400/60 text-white font-tech text-xs font-bold hover:bg-lime-400 hover:text-black transition">
+          VIEW ALL NFTs
+        </button>
       </div>
-      <div id="cards-row" class="lg:col-span-9 grid grid-cols-2 md:grid-cols-4 gap-4"></div>
+      <div id="cards-row" class="lg:col-span-9 grid grid-cols-2 md:grid-cols-4 gap-4">
+        <div class="col-span-4 text-center py-8 text-xs font-tech text-gray-400">AtomicHub থেকে ছবি লোড হচ্ছে...</div>
+      </div>
     </div>
   </section>
 
-  <!-- 3. NEW: INVENTORY, 3-CARD DECK BUILDER & STAKING VAULT -->
+  <!-- 3. WALLET INVENTORY, 3-CARD DECK & STAKING VAULT -->
   <section id="vault" class="py-12 border-b border-lime-500/20 bg-[#020f08]">
     <div class="max-w-7xl mx-auto px-6 space-y-7">
       <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <h2 class="font-comic text-4xl text-white">MY INVENTORY & <span class="text-lime-400">STAKING VAULT</span></h2>
-          <p class="text-xs text-gray-400 mt-1">ব্যাটলের জন্য ৩টি কার্ড ডেকে রাখুন, আর বাকি কার্ডগুলো স্টেক করে প্যাসিভ WAX ইনকাম করুন।</p>
+          <h2 class="font-comic text-4xl text-white">WALLET INVENTORY & <span class="text-lime-400">STAKING VAULT</span></h2>
+          <p id="inv-subtitle" class="text-xs text-gray-400 mt-1">ওয়ালেট <b class="text-lime-300">m1yqy.wam</b>-এর আসল NFT-গুলো লোড হচ্ছে...</p>
         </div>
 
-        <!-- Staking Reward Claim Panel -->
         <div class="card-panel rounded-xl px-5 py-3 flex flex-wrap items-center gap-5">
           <div>
             <span class="text-[10px] font-tech text-gray-400 uppercase block">Staking Yield</span>
@@ -161,7 +157,7 @@
         </div>
       </div>
 
-      <!-- Active 3-Card Battle Deck Strip -->
+      <!-- Active 3-Card Deck -->
       <div class="card-panel rounded-2xl p-5">
         <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
           <h3 class="font-tech font-bold text-base text-lime-300">ACTIVE 3-CARD BATTLE DECK (<span id="deck-count">0</span>/3)</h3>
@@ -170,272 +166,362 @@
         <div id="deck-slots" class="grid grid-cols-1 sm:grid-cols-3 gap-4"></div>
       </div>
 
-      <!-- Full Inventory Grid -->
+      <!-- Wallet NFTs Grid -->
       <div>
-        <h3 class="font-tech font-bold text-sm text-gray-300 mb-3 uppercase tracking-wider">All Owned NFTs (Inventory)</h3>
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="font-tech font-bold text-sm text-gray-300 uppercase tracking-wider">Owned NFTs in <span id="inv-owner" class="text-lime-400">m1yqy.wam</span></h3>
+          <button onclick="openWalletModal()" class="text-xs font-tech text-lime-400 hover:underline">Switch Wallet</button>
+        </div>
         <div id="inventory-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4"></div>
       </div>
     </div>
   </section>
 
-  <!-- 4. BATTLE ARENA BANNER -->
+  <!-- 4. BATTLE ARENA -->
   <section id="arena" class="relative py-10 border-b border-lime-500/20 bg-gradient-to-r from-[#031109] via-[#0a3622] to-[#031109]">
     <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-7 items-center">
       <div class="lg:col-span-3 space-y-4">
         <div class="wood-plank px-5 py-3 rounded-lg inline-block">
           <h2 class="font-comic text-4xl leading-none text-amber-300">BATTLE<br><span class="text-white">ARENA</span></h2>
         </div>
-        <p class="text-xs text-gray-300 leading-relaxed">Enter with your 3-Card Deck! Swap cards mid-battle, charge special skills, and earn +1.5 WAX per victory.</p>
+        <p class="text-xs text-gray-300 leading-relaxed">Battle with your real <b>Haxed Ape Society</b> NFTs! Win 3v3 deck matches to climb the leaderboard and earn WAX.</p>
         <button onclick="openGameModal()" class="btn-lime px-6 py-2.5 rounded-full font-tech font-bold text-sm">ENTER 3v3 ARENA</button>
       </div>
-
       <div class="lg:col-span-5 flex items-center justify-center gap-3 py-2">
         <div id="vs-left" class="w-32 h-36 rounded-2xl border-2 border-emerald-400 bg-[#051f13] overflow-hidden shadow-xl"></div>
         <span class="font-comic text-6xl text-amber-400 drop-shadow-[0_0_24px_rgba(245,158,11,0.9)] px-1">VS</span>
-        <div id="vs-right" class="w-32 h-36 rounded-2xl border-2 border-purple-400 bg-[#1a0b2e] overflow-hidden shadow-xl scale-x-[-1]"></div>
+        <div id="vs-right" class="w-32 h-36 rounded-2xl border-2 border-purple-400 bg-[#1a0b2e] overflow-hidden shadow-xl"></div>
       </div>
-
       <div class="lg:col-span-4 space-y-2.5">
-        <div class="card-panel px-4 py-2.5 rounded-xl flex items-center gap-3"><span class="text-lime-400 font-tech font-bold text-xs">01</span><div><h4 class="font-tech font-bold text-white text-xs">3v3 Deck Strategy</h4><p class="text-[11px] text-gray-400">Switch between 3 Ape cards anytime</p></div></div>
-        <div class="card-panel px-4 py-2.5 rounded-xl flex items-center gap-3"><span class="text-lime-400 font-tech font-bold text-xs">02</span><div><h4 class="font-tech font-bold text-white text-xs">Special Skill Cooldown</h4><p class="text-[11px] text-gray-400">Deal 1.5x critical card damage</p></div></div>
-        <div class="card-panel px-4 py-2.5 rounded-xl flex items-center gap-3"><span class="text-lime-400 font-tech font-bold text-xs">03</span><div><h4 class="font-tech font-bold text-white text-xs">Vault Staking Rewards</h4><p class="text-[11px] text-gray-400">Earn passive WAX while offline</p></div></div>
+        <div class="card-panel px-4 py-2.5 rounded-xl flex items-center gap-3"><span class="text-lime-400 font-tech font-bold text-xs">01</span><div><h4 class="font-tech font-bold text-white text-xs">Real NFT Images</h4><p class="text-[11px] text-gray-400">Synced from AtomicAssets IPFS</p></div></div>
+        <div class="card-panel px-4 py-2.5 rounded-xl flex items-center gap-3"><span class="text-lime-400 font-tech font-bold text-xs">02</span><div><h4 class="font-tech font-bold text-white text-xs">3v3 Deck Switching</h4><p class="text-[11px] text-gray-400">Switch active NFT mid-battle</p></div></div>
+        <div class="card-panel px-4 py-2.5 rounded-xl flex items-center gap-3"><span class="text-lime-400 font-tech font-bold text-xs">03</span><div><h4 class="font-tech font-bold text-white text-xs">Staking & Battle Rewards</h4><p class="text-[11px] text-gray-400">Dual earning system on WAX</p></div></div>
       </div>
     </div>
   </section>
 
-  <!-- 5. HOW TO PLAY | LEADERBOARD | JOIN -->
-  <section id="howto" class="py-10 bg-[#020c06]">
+  <!-- 5. HOW TO PLAY & LEADERBOARD -->
+  <section id="leaderboard" class="py-10 bg-[#020c06]">
     <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-      <div class="lg:col-span-5 space-y-5">
-        <h3 class="font-comic text-2xl text-white tracking-wider">HOW TO PLAY</h3>
+      <div class="lg:col-span-5 space-y-4">
+        <h3 class="font-comic text-2xl text-white">HOW TO PLAY</h3>
         <div class="grid grid-cols-4 gap-2 text-center">
-          <div><div class="w-11 h-11 mx-auto rounded-full border-2 border-lime-400 bg-lime-400/10 flex items-center justify-center font-tech font-bold text-lime-400 text-xs">1</div><p class="font-tech font-bold text-[11px] text-white mt-2">Connect Wallet</p></div>
-          <div><div class="w-11 h-11 mx-auto rounded-full border-2 border-lime-400 bg-lime-400/10 flex items-center justify-center font-tech font-bold text-lime-400 text-xs">2</div><p class="font-tech font-bold text-[11px] text-white mt-2">Set 3-Card Deck</p></div>
-          <div><div class="w-11 h-11 mx-auto rounded-full border-2 border-lime-400 bg-lime-400/10 flex items-center justify-center font-tech font-bold text-lime-400 text-xs">3</div><p class="font-tech font-bold text-[11px] text-white mt-2">Battle or Stake</p></div>
-          <div><div class="w-11 h-11 mx-auto rounded-full border-2 border-lime-400 bg-lime-400/10 flex items-center justify-center font-tech font-bold text-lime-400 text-xs">4</div><p class="font-tech font-bold text-[11px] text-white mt-2">Claim WAX</p></div>
+          <div><div class="w-10 h-10 mx-auto rounded-full border-2 border-lime-400 flex items-center justify-center font-tech font-bold text-lime-400 text-xs">1</div><p class="font-tech text-[11px] mt-1.5">Connect Wallet</p></div>
+          <div><div class="w-10 h-10 mx-auto rounded-full border-2 border-lime-400 flex items-center justify-center font-tech font-bold text-lime-400 text-xs">2</div><p class="font-tech text-[11px] mt-1.5">Pick 3-Card Deck</p></div>
+          <div><div class="w-10 h-10 mx-auto rounded-full border-2 border-lime-400 flex items-center justify-center font-tech font-bold text-lime-400 text-xs">3</div><p class="font-tech text-[11px] mt-1.5">Battle or Stake</p></div>
+          <div><div class="w-10 h-10 mx-auto rounded-full border-2 border-lime-400 flex items-center justify-center font-tech font-bold text-lime-400 text-xs">4</div><p class="font-tech text-[11px] mt-1.5">Earn WAX</p></div>
         </div>
-        <div class="text-center"><button onclick="openGameModal()" class="btn-lime px-8 py-2 rounded-full font-tech font-bold text-sm">PLAY NOW</button></div>
       </div>
-
-      <div id="leaderboard" class="lg:col-span-4 lg:border-l lg:border-r border-lime-500/15 lg:px-5">
+      <div class="lg:col-span-7 card-panel p-5 rounded-2xl">
         <h3 class="font-comic text-2xl text-amber-400 mb-3">LEADERBOARD</h3>
         <table class="w-full text-xs font-tech">
           <thead><tr class="text-gray-400 border-b border-white/10 text-left"><th class="pb-1.5">#</th><th class="pb-1.5">Player</th><th class="pb-1.5">Wins</th><th class="pb-1.5 text-right">Rewards</th></tr></thead>
           <tbody id="lb-body" class="divide-y divide-white/5"></tbody>
         </table>
       </div>
-
-      <div id="community" class="lg:col-span-3 space-y-3">
-        <h3 class="font-comic text-2xl text-lime-400 leading-tight">JOIN THE <span class="text-white block">HAXED APE SOCIETY</span></h3>
-        <p class="text-xs text-gray-300">Collect Apes, build 3-card decks, stake in the vault, and battle on WAX.</p>
-        <a href="#" class="block text-center py-2 rounded-lg border border-lime-400 text-white hover:bg-lime-400 hover:text-black font-tech font-bold text-xs transition">JOIN DISCORD</a>
-      </div>
     </div>
   </section>
 
   <footer class="border-t border-lime-500/20 bg-[#010704] py-4 px-6 text-xs font-tech text-center text-gray-400">
-    HAXED APE SOCIETY • Powered by <span class="text-white font-bold">WAX</span> • Play • Stake • Earn
+    HAXED APE SOCIETY • Powered by <span class="text-white font-bold">WAX</span> • Play • Collect • Earn
   </footer>
 
-  <!-- 3v3 DECK CARD BATTLE MODAL -->
+  <!-- MODAL: 3v3 BATTLE -->
   <div id="game-modal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-[#051a0f] border-2 border-lime-400 rounded-2xl max-w-4xl w-full p-5 md:p-6 relative shadow-2xl max-h-[95vh] overflow-y-auto">
+    <div class="bg-[#051a0f] border-2 border-lime-400 rounded-2xl max-w-4xl w-full p-5 relative shadow-2xl max-h-[95vh] overflow-y-auto">
       <button onclick="closeGameModal()" class="absolute top-3 right-4 text-gray-400 hover:text-white text-xl font-bold">✕</button>
       <div class="flex flex-wrap items-center justify-between gap-2 mb-4 pr-6">
-        <h3 class="font-comic text-3xl text-amber-400">3v3 DECK BATTLE ARENA</h3>
-        <span class="font-tech text-xs bg-lime-400/20 text-lime-300 px-3 py-1 rounded-full">Wallet: <b id="modal-bal">0.00</b> WAX</span>
+        <h3 class="font-comic text-3xl text-amber-400">3v3 HAXED APE BATTLE</h3>
+        <span class="font-tech text-xs bg-lime-400/20 text-lime-300 px-3 py-1 rounded-full">Earned: <b id="modal-bal">0.00</b> WAX</span>
       </div>
-
-      <!-- 3-Card Team Strips -->
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
-        <div class="bg-black/40 border border-lime-500/30 rounded-xl p-3">
-          <p class="text-[10px] font-tech text-lime-300 mb-2">YOUR DECK (কার্ডে ক্লিক করে Switch করুন)</p>
-          <div id="p-team-strip" class="grid grid-cols-3 gap-2"></div>
-        </div>
-        <div class="bg-black/40 border border-rose-500/30 rounded-xl p-3">
-          <p class="text-[10px] font-tech text-rose-300 mb-2">OPPONENT DECK</p>
-          <div id="e-team-strip" class="grid grid-cols-3 gap-2"></div>
-        </div>
+        <div class="bg-black/40 border border-lime-500/30 rounded-xl p-3"><p class="text-[10px] font-tech text-lime-300 mb-2">YOUR DECK (ক্লিক করে Switch করুন)</p><div id="p-team-strip" class="grid grid-cols-3 gap-2"></div></div>
+        <div class="bg-black/40 border border-rose-500/30 rounded-xl p-3"><p class="text-[10px] font-tech text-rose-300 mb-2">OPPONENT DECK</p><div id="e-team-strip" class="grid grid-cols-3 gap-2"></div></div>
       </div>
-
-      <!-- Active Battle Stage -->
       <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-center text-center">
         <div class="bg-black/55 border-2 border-lime-400 rounded-xl p-4">
-          <span class="text-[10px] font-tech text-lime-400">ACTIVE CARD</span>
-          <div id="p-art" class="w-24 h-24 mx-auto my-2 rounded-xl overflow-hidden"></div>
-          <h4 id="p-name" class="font-tech font-bold text-white text-sm">-</h4>
+          <span class="text-[10px] font-tech text-lime-400">YOUR ACTIVE NFT</span>
+          <div id="p-art" class="w-28 h-28 mx-auto my-2 rounded-xl overflow-hidden bg-black/40"></div>
+          <h4 id="p-name" class="font-tech font-bold text-white text-xs truncate">-</h4>
           <p class="text-xs text-amber-300">ATK: <span id="p-atk">0</span></p>
           <div class="w-full bg-gray-800 h-2.5 rounded-full mt-2 overflow-hidden"><div id="p-bar" class="bg-lime-400 h-full transition-all"></div></div>
           <p class="text-xs text-lime-300 mt-1">HP: <span id="p-hp">0</span></p>
         </div>
-
         <div class="space-y-2.5">
           <div class="font-comic text-5xl text-amber-400">VS</div>
           <button onclick="playTurn(false)" class="w-full btn-lime py-2.5 rounded-lg font-tech font-bold text-xs">ATTACK CARD</button>
-          <button id="skill-btn" onclick="playTurn(true)" class="w-full py-2.5 rounded-lg border border-amber-400 text-amber-300 hover:bg-amber-400 hover:text-black font-tech font-bold text-xs transition">SPECIAL SKILL (1.5x)</button>
-          <button onclick="start3v3()" class="w-full py-1.5 rounded bg-white/10 text-gray-300 font-tech text-xs hover:bg-white/20">New 3v3 Match</button>
+          <button id="skill-btn" onclick="playTurn(true)" class="w-full py-2.5 rounded-lg border border-amber-400 text-amber-300 font-tech font-bold text-xs">SPECIAL SKILL (1.5x)</button>
+          <button onclick="start3v3()" class="w-full py-1.5 rounded bg-white/10 text-gray-300 font-tech text-xs">New 3v3 Match</button>
         </div>
-
         <div class="bg-black/55 border-2 border-rose-500 rounded-xl p-4">
-          <span class="text-[10px] font-tech text-rose-400">OPPONENT ACTIVE</span>
-          <div id="e-art" class="w-24 h-24 mx-auto my-2 rounded-xl overflow-hidden"></div>
-          <h4 id="e-name" class="font-tech font-bold text-white text-sm">-</h4>
+          <span class="text-[10px] font-tech text-rose-400">OPPONENT NFT</span>
+          <div id="e-art" class="w-28 h-28 mx-auto my-2 rounded-xl overflow-hidden bg-black/40"></div>
+          <h4 id="e-name" class="font-tech font-bold text-white text-xs truncate">-</h4>
           <p class="text-xs text-rose-300">ATK: <span id="e-atk">0</span></p>
           <div class="w-full bg-gray-800 h-2.5 rounded-full mt-2 overflow-hidden"><div id="e-bar" class="bg-rose-500 h-full transition-all"></div></div>
           <p class="text-xs text-rose-300 mt-1">HP: <span id="e-hp">0</span></p>
         </div>
       </div>
-
       <p id="battle-log" class="mt-4 bg-black/55 rounded-lg p-2.5 text-center text-xs font-tech text-gray-200"></p>
     </div>
   </div>
 
+  <!-- MODAL: ALL COLLECTION TEMPLATES -->
+  <div id="all-modal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-[#051a0f] border-2 border-lime-400 rounded-2xl max-w-5xl w-full p-6 relative max-h-[85vh] overflow-y-auto">
+      <button onclick="document.getElementById('all-modal').classList.add('hidden')" class="absolute top-3 right-4 text-gray-400 hover:text-white text-xl font-bold">✕</button>
+      <h3 class="font-comic text-3xl text-lime-400 mb-4">ALL HAXED APE SOCIETY NFTs</h3>
+      <div id="all-tpl-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4"></div>
+    </div>
+  </div>
+
+  <!-- MODAL: CHANGE WAX WALLET -->
+  <div id="wallet-modal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-[#051a0f] border-2 border-lime-400 rounded-2xl max-w-md w-full p-6 relative space-y-4">
+      <button onclick="document.getElementById('wallet-modal').classList.add('hidden')" class="absolute top-3 right-4 text-gray-400 hover:text-white text-xl font-bold">✕</button>
+      <h3 class="font-comic text-3xl text-lime-400">LOAD WAX WALLET</h3>
+      <p class="text-xs text-gray-300">যে WAX ওয়ালেটে আপনার <b>Haxed Ape Society</b> NFT আছে তার নাম লিখুন (যেমন: <code>m1yqy.wam</code>):</p>
+      <input id="wallet-input" type="text" value="m1yqy.wam" class="w-full px-3 py-2 rounded-lg bg-black/60 border border-lime-500/40 text-white font-tech text-sm outline-none focus:border-lime-400" />
+      <button onclick="applyWallet()" class="w-full btn-lime py-2.5 rounded-lg font-tech font-bold text-sm">LOAD NFTs FROM BLOCKCHAIN</button>
+    </div>
+  </div>
+
   <script>
-    function drawClean2DApe({ bg = "transparent", bg2 = "transparent", shirt = "#dc2626", hat = "crown", glass = "#22c55e", chain = false, patch = false }) {
-      let headTop = "";
-      if (hat === "crown") headTop = `<path d="M74,66 L66,30 L96,48 L120,20 L144,48 L174,30 L166,66 Z" fill="#facc15" stroke="#18181b" stroke-width="3.5" stroke-linejoin="round"/><circle cx="120" cy="48" r="4.5" fill="#ef4444"/>`;
-      else if (hat === "cap") headTop = `<path d="M68,72 C68,36 172,36 172,72 Z" fill="#ef4444" stroke="#18181b" stroke-width="3.5"/><path d="M70,70 C115,58 165,64 190,78 C155,78 105,74 70,70 Z" fill="#b91c1c" stroke="#18181b" stroke-width="3"/>`;
-      else if (hat === "hair") headTop = `<path d="M66,76 L58,46 L84,56 L96,26 L118,48 L138,24 L152,54 L178,44 L172,76 C140,62 100,62 66,76 Z" fill="#0ea5e9" stroke="#18181b" stroke-width="3.5" stroke-linejoin="round"/>`;
-      else if (hat === "purple") headTop = `<path d="M66,76 L58,46 L84,56 L96,26 L118,48 L138,24 L152,54 L178,44 L172,76 C140,62 100,62 66,76 Z" fill="#a855f7" stroke="#18181b" stroke-width="3.5" stroke-linejoin="round"/>`;
-      else if (hat === "pirate") headTop = `<path d="M46,72 C70,22 170,22 194,72 C155,60 85,60 46,72 Z" fill="#1e293b" stroke="#f59e0b" stroke-width="3"/><circle cx="120" cy="46" r="8" fill="#f8fafc"/>`;
-      const goldChain = chain ? `<path d="M84,174 Q120,210 156,174" fill="none" stroke="#facc15" stroke-width="6" stroke-linecap="round"/><circle cx="120" cy="200" r="11" fill="#eab308" stroke="#18181b" stroke-width="2.5"/>` : "";
-      const eyes = patch
-        ? `<line x1="68" y1="82" x2="172" y2="104" stroke="#18181b" stroke-width="4.5"/><rect x="76" y="84" width="38" height="24" rx="7" fill="#0f172a" stroke="#f59e0b" stroke-width="2.5"/><circle cx="144" cy="96" r="5" fill="#18181b"/>`
-        : `<path d="M74,84 H114 V104 C114,110 78,110 76,102 Z" fill="${glass}" stroke="#18181b" stroke-width="3.5"/><path d="M126,84 H166 L164,102 C162,110 126,110 126,104 Z" fill="${glass}" stroke="#18181b" stroke-width="3.5"/><line x1="114" y1="89" x2="126" y2="89" stroke="#18181b" stroke-width="4"/><line x1="82" y1="90" x2="96" y2="90" stroke="#fff" stroke-width="2.5" stroke-linecap="round" opacity="0.7"/>`;
-      return `<svg viewBox="0 0 240 240" class="w-full h-full"><defs><linearGradient id="g${hat}${shirt.slice(1)}" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${bg}"/><stop offset="100%" stop-color="${bg2}"/></linearGradient></defs><rect width="240" height="240" fill="url(#g${hat}${shirt.slice(1)})"/><path d="M32,240 C38,184 68,164 120,164 C172,164 202,184 208,240 Z" fill="${shirt}" stroke="#18181b" stroke-width="3.5"/>${goldChain}<path d="M98,142 L142,142 L144,170 Q120,180 96,170 Z" fill="#5c3317" stroke="#18181b" stroke-width="3"/><path d="M68,94 C50,92 48,124 68,124 Z" fill="#5c3317" stroke="#18181b" stroke-width="3.5"/><path d="M172,94 C190,92 192,124 172,124 Z" fill="#5c3317" stroke="#18181b" stroke-width="3.5"/><path d="M66,112 C62,62 90,48 120,48 C150,48 178,62 174,112 C174,138 154,156 120,156 C86,156 66,138 66,112 Z" fill="#4a2810" stroke="#18181b" stroke-width="3.5"/><path d="M76,98 C76,78 96,74 114,82 C118,84 122,84 126,82 C144,74 164,78 164,98 C164,110 152,114 140,114 L100,114 C88,114 76,110 76,98 Z" fill="#e6b88a"/><path d="M78,124 C78,108 98,105 120,105 C142,105 162,108 162,124 C162,146 144,158 120,158 C96,158 78,146 78,124 Z" fill="#edd0b0" stroke="#18181b" stroke-width="3"/><path d="M98,136 Q120,143 142,134" fill="none" stroke="#18181b" stroke-width="3" stroke-linecap="round"/><line x1="132" y1="137" x2="162" y2="145" stroke="#f8fafc" stroke-width="4.5" stroke-linecap="round"/><circle cx="163" cy="145" r="2.5" fill="#f97316"/>${eyes}${headTop}</svg>`;
+    const COLLECTION = "doodlemaster";
+    let currentWallet = "m1yqy.wam";
+    const AA_ENDPOINTS = [
+      "https://wax-atomic.alcor.exchange",
+      "https://wax-atomic-api.eosphere.io",
+      "https://wax-aa.eu.eosamsterdam.net",
+      "https://atomic.hivebp.io",
+      "https://wax.api.atomicassets.io"
+    ];
+    const IPFS_GWS = ["https://ipfs.io/ipfs/", "https://dweb.link/ipfs/", "https://atomichub-ipfs.com/ipfs/"];
+
+    function fallbackSvg(seed = 0) {
+      const colors = ["#065f46", "#0369a1", "#6d28d9", "#b45309"];
+      const c = colors[seed % colors.length];
+      return `<svg viewBox="0 0 200 200" class="w-full h-full"><rect width="200" height="200" fill="${c}"/><path d="M40,200 C48,150 75,135 100,135 C125,135 152,150 160,200 Z" fill="#dc2626"/><circle cx="100" cy="88" r="38" fill="#4a2810"/><path d="M72,96 C72,78 128,78 128,96 C128,120 112,130 100,130 C88,130 72,120 72,96 Z" fill="#e6b88a"/><rect x="70" y="75" width="26" height="15" rx="4" fill="#22c55e"/><rect x="104" y="75" width="26" height="15" rx="4" fill="#22c55e"/></svg>`;
     }
 
-    const templates = [
-      { id: 0, name: "JUNGLE JOE", rarity: "COMMON", pill: "bg-emerald-500", border: "border-emerald-400", atk: 120, hp: 350, rate: 0.12, cfg: { bg: "#065f46", bg2: "#022c22", shirt: "#dc2626", hat: "cap", glass: "#22c55e" } },
-      { id: 1, name: "BLUETOP", rarity: "RARE", pill: "bg-sky-500", border: "border-sky-400", atk: 180, hp: 520, rate: 0.25, cfg: { bg: "#0369a1", bg2: "#0c4a6e", shirt: "#334155", hat: "hair", glass: "#38bdf8" } },
-      { id: 2, name: "KING APE", rarity: "EPIC", pill: "bg-purple-500", border: "border-purple-400", atk: 260, hp: 780, rate: 0.55, cfg: { bg: "#6d28d9", bg2: "#3b0764", shirt: "#1e1b4b", hat: "crown", glass: "#a855f7", chain: true } },
-      { id: 3, name: "PIRATE APE", rarity: "LEGENDARY", pill: "bg-amber-500", border: "border-amber-400", atk: 420, hp: 1200, rate: 1.20, cfg: { bg: "#b45309", bg2: "#451a03", shirt: "#1f2937", hat: "pirate", patch: true, chain: true } }
-    ];
+    function getIpfsUrl(cid, idx = 0) {
+      if (!cid) return "";
+      if (cid.startsWith("http")) return cid;
+      return IPFS_GWS[idx] + cid.replace(/^ipfs:\/\//, "");
+    }
 
-    // User's Owned NFT Inventory (Start with 5 NFTs: 3 in Deck, 1 Staked, 1 Idle)
-    let inventory = [
-      { uid: "#101", ...templates[0], inDeck: true, staked: false },
-      { uid: "#102", ...templates[1], inDeck: true, staked: false },
-      { uid: "#103", ...templates[2], inDeck: true, staked: false },
-      { uid: "#104", ...templates[3], inDeck: false, staked: true },
-      { uid: "#105", ...templates[0], inDeck: false, staked: false }
-    ];
+    function mediaHtml(imgCid, seed = 0, videoCid = "") {
+      if (!imgCid && videoCid) {
+        return `<video src="${getIpfsUrl(videoCid, 0)}" autoplay loop muted playsinline class="w-full h-full object-cover"></video>`;
+      }
+      if (!imgCid) return fallbackSvg(seed);
+      return `<div class="relative w-full h-full bg-black/50 flex items-center justify-center overflow-hidden">
+        <img src="${getIpfsUrl(imgCid, 0)}" data-cid="${imgCid}" data-gw="0"
+          onerror="const g=+this.dataset.gw+1; if(g<3){this.dataset.gw=g; this.src=getIpfsUrl(this.dataset.cid,g);} else {this.style.display='none';}"
+          class="w-full h-full object-cover relative z-10" />
+        <div class="absolute inset-0">${fallbackSvg(seed)}</div>
+      </div>`;
+    }
 
+    async function fetchAtomic(path) {
+      for (const base of AA_ENDPOINTS) {
+        try {
+          const ctrl = new AbortController();
+          const t = setTimeout(() => ctrl.abort(), 5500);
+          const res = await fetch(base + path, { signal: ctrl.signal });
+          clearTimeout(t);
+          if (res.ok) {
+            const json = await res.json();
+            if (json && json.success) return json.data;
+          }
+        } catch (e) {}
+      }
+      throw new Error("All AtomicAssets nodes failed");
+    }
+
+    function mapStats(data, idNum, issuedStr) {
+      const d = data || {};
+      const rarRaw = String(d.rarity || d.Rarity || "").toLowerCase();
+      const issued = Number(issuedStr || 50);
+      let rarity = "COMMON", pill = "bg-emerald-500", border = "border-emerald-400", atk = 120, hp = 350, rate = 0.12;
+      if (rarRaw.includes("legend") || rarRaw.includes("myth") || (issued > 0 && issued <= 10)) {
+        rarity = "LEGENDARY"; pill = "bg-amber-500"; border = "border-amber-400"; atk = 420; hp = 1200; rate = 1.20;
+      } else if (rarRaw.includes("epic") || (issued > 10 && issued <= 35)) {
+        rarity = "EPIC"; pill = "bg-purple-500"; border = "border-purple-400"; atk = 260; hp = 780; rate = 0.55;
+      } else if (rarRaw.includes("rare") || (issued > 35 && issued <= 100)) {
+        rarity = "RARE"; pill = "bg-sky-500"; border = "border-sky-400"; atk = 180; hp = 520; rate = 0.25;
+      }
+      const mod = Number(idNum || 0) % 25;
+      return {
+        name: d.name || ("Haxed Ape #" + idNum),
+        img: d.img || d.image || d.backimg || "",
+        video: d.video || "",
+        rarity, pill, border, rate,
+        atk: Number(d.attack || d.atk || d.power || (atk + mod)),
+        hp: Number(d.hp || d.health || (hp + mod * 2))
+      };
+    }
+
+    let templates = [], inventory = [], balance = 0, pendingReward = 0;
+    let pTeam = [], eTeam = [], pIdx = 0, eIdx = 0, skillReady = true, battleOver = false;
     const lb = [
       { name: "ApeMaster", wins: 256, wax: 15.0 },
       { name: "JungleKing", wins: 210, wax: 11.5 },
-      { name: "NFTWarrior", wins: 189, wax: 8.0 },
-      { name: "You (Demo)", wins: 0, wax: 0.0 }
+      { name: "m1yqy.wam", wins: 0, wax: 0.0 }
     ];
 
-    let balance = 0, pendingReward = 0;
-    let pTeam = [], eTeam = [], pIdx = 0, eIdx = 0, skillReady = true, battleOver = false;
+    async function loadCollection() {
+      try {
+        const list = await fetchAtomic(`/atomicassets/v1/templates?collection_name=${COLLECTION}&page=1&limit=40&order=desc&sort=created`);
+        templates = list.map((t, i) => ({
+          id: t.template_id, seed: i, issued: t.issued_supply,
+          ...mapStats(t.immutable_data, t.template_id, t.issued_supply)
+        }));
+        document.getElementById("tpl-count").innerText = templates.length;
+        document.getElementById("api-status").innerText = `Synced ${templates.length} Haxed Ape NFTs!`;
+        if (templates.length > 0) {
+          document.getElementById("hero-ape").innerHTML = mediaHtml(templates[0].img, 0, templates[0].video);
+          document.getElementById("nav-ape").innerHTML = mediaHtml(templates[0].img, 0, templates[0].video);
+          document.getElementById("vs-left").innerHTML = mediaHtml(templates[0].img, 0, templates[0].video);
+          const second = templates[1] || templates[0];
+          document.getElementById("vs-right").innerHTML = mediaHtml(second.img, 1, second.video);
+        }
+        renderShowcase();
+      } catch (e) {
+        document.getElementById("api-status").innerText = "API slow — check internet or reload";
+      }
+    }
 
-    const heroArt = drawClean2DApe({ shirt: "#dc2626", hat: "crown", glass: "#22c55e", chain: true });
-    document.getElementById("hero-ape").innerHTML = heroArt;
-    document.getElementById("nav-ape").innerHTML = heroArt;
-    document.getElementById("vs-left").innerHTML = drawClean2DApe(templates[0].cfg);
-    document.getElementById("vs-right").innerHTML = drawClean2DApe({ bg: "#4c1d95", bg2: "#1e1b4b", shirt: "#1e293b", hat: "purple", glass: "#c084fc" });
+    async function loadWalletData(wallet) {
+      currentWallet = wallet.trim();
+      document.getElementById("wallet-btn").innerText = currentWallet;
+      document.getElementById("inv-owner").innerText = currentWallet;
+      lb[2].name = currentWallet;
+      renderLB();
+
+      try {
+        const r = await fetch("https://wax.greymass.com/v1/chain/get_currency_balance", {
+          method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ code: "eosio.token", account: currentWallet, symbol: "WAX" })
+        });
+        const b = await r.json();
+        document.getElementById("chain-wax").innerText = (b && b[0]) ? b[0] : "0.00 WAX";
+      } catch { document.getElementById("chain-wax").innerText = "WAX"; }
+
+      try {
+        const assets = await fetchAtomic(`/atomicassets/v1/assets?collection_name=${COLLECTION}&owner=${currentWallet}&page=1&limit=50`);
+        if (assets.length > 0) {
+          inventory = assets.map((a, i) => {
+            const st = mapStats(a.data || (a.template && a.template.immutable_data), a.template_mint || a.asset_id, a.template && a.template.issued_supply);
+            return { uid: "#" + (a.template_mint || a.asset_id.slice(-4)), assetId: a.asset_id, seed: i, ...st, inDeck: i < 3, staked: i === 3 };
+          });
+          document.getElementById("inv-subtitle").innerHTML = `<b class="text-lime-300">${currentWallet}</b> থেকে <b>${assets.length}</b>টি আসল Haxed Ape NFT লোড হয়েছে!`;
+        } else {
+          inventory = templates.slice(0, 5).map((t, i) => ({ ...t, uid: "#DEMO-" + (i + 1), inDeck: i < 3, staked: i === 3 }));
+          document.getElementById("inv-subtitle").innerHTML = `<b>${currentWallet}</b>-এ কোনো NFT পাওয়া যায়নি — ডেমো কার্ড লোড করা হয়েছে।`;
+        }
+        renderVault();
+      } catch (e) {
+        document.getElementById("inv-subtitle").innerText = "NFT লোড করতে সমস্যা হয়েছে, আবার চেষ্টা করুন।";
+      }
+    }
 
     function renderShowcase() {
-      document.getElementById("cards-row").innerHTML = templates.map(c => `
+      const top4 = templates.slice(0, 4);
+      document.getElementById("cards-row").innerHTML = top4.map(c => `
         <div class="rounded-xl bg-[#051b10] border-2 ${c.border} p-2.5 shadow-lg">
-          <div class="h-32 rounded-lg overflow-hidden relative mb-2">
-            ${drawClean2DApe(c.cfg)}
-            <span class="absolute bottom-1.5 left-1.5 ${c.pill} text-black font-tech font-bold text-[9px] px-2 py-0.5 rounded-full">${c.rarity}</span>
+          <div class="h-36 rounded-lg overflow-hidden relative mb-2">
+            ${mediaHtml(c.img, c.seed, c.video)}
+            <span class="absolute bottom-1.5 left-1.5 ${c.pill} text-black font-tech font-bold text-[9px] px-2 py-0.5 rounded-full z-20">${c.rarity}</span>
           </div>
-          <h4 class="font-tech font-bold text-xs text-white">${c.name}</h4>
+          <h4 class="font-tech font-bold text-xs text-white truncate">${c.name}</h4>
           <div class="flex justify-between text-[11px] font-tech mt-1 text-gray-300">
             <span>ATK ${c.atk}</span><span class="text-amber-400">HP ${c.hp}</span>
           </div>
-        </div>
-      `).join("");
+        </div>`).join("");
+    }
+
+    function openAllTemplates() {
+      document.getElementById("all-modal").classList.remove("hidden");
+      document.getElementById("all-tpl-grid").innerHTML = templates.map(c => `
+        <div class="rounded-xl bg-[#04140c] border ${c.border} p-2.5">
+          <div class="h-36 rounded-lg overflow-hidden relative mb-2">${mediaHtml(c.img, c.seed, c.video)}
+            <span class="absolute bottom-1.5 left-1.5 ${c.pill} text-black font-tech font-bold text-[9px] px-2 py-0.5 rounded-full z-20">${c.rarity}</span>
+          </div>
+          <h4 class="font-tech font-bold text-xs text-white truncate">${c.name}</h4>
+          <p class="text-[10px] font-tech text-gray-400">Template #${c.id} • ATK ${c.atk} • HP ${c.hp}</p>
+        </div>`).join("");
     }
 
     function renderVault() {
       const deck = inventory.filter(i => i.inDeck);
       document.getElementById("deck-count").innerText = deck.length;
-
-      // Render 3 Deck Slots
-      let slotsHtml = "";
+      let slots = "";
       for (let i = 0; i < 3; i++) {
-        const card = deck[i];
-        slotsHtml += card ? `
-          <div class="bg-black/45 border-2 ${card.border} rounded-xl p-3 flex items-center gap-3">
-            <div class="w-16 h-16 rounded-lg overflow-hidden shrink-0">${drawClean2DApe(card.cfg)}</div>
+        const c = deck[i];
+        slots += c ? `
+          <div class="bg-black/45 border-2 ${c.border} rounded-xl p-3 flex items-center gap-3">
+            <div class="w-16 h-16 rounded-lg overflow-hidden shrink-0">${mediaHtml(c.img, c.seed, c.video)}</div>
             <div class="flex-1 min-w-0">
-              <span class="text-[10px] font-tech text-lime-400">${card.uid} • ${card.rarity}</span>
-              <h4 class="font-tech font-bold text-sm text-white truncate">${card.name}</h4>
-              <p class="text-[11px] font-tech text-gray-300">ATK ${card.atk} • HP ${card.hp}</p>
+              <span class="text-[10px] font-tech text-lime-400">${c.uid} • ${c.rarity}</span>
+              <h4 class="font-tech font-bold text-xs text-white truncate">${c.name}</h4>
+              <p class="text-[11px] font-tech text-gray-300">ATK ${c.atk} • HP ${c.hp}</p>
             </div>
-            <button onclick="toggleDeck('${card.uid}')" class="text-xs font-tech px-2 py-1 rounded bg-rose-500/20 text-rose-300 hover:bg-rose-500 hover:text-white">Remove</button>
-          </div>` : `
-          <div class="border-2 border-dashed border-lime-500/25 rounded-xl p-4 flex items-center justify-center text-xs font-tech text-gray-500 h-[88px]">
-            Empty Deck Slot ${i + 1} (Add from Inventory)
-          </div>`;
+            <button onclick="toggleDeck('${c.uid}')" class="text-[11px] font-tech px-2 py-1 rounded bg-rose-500/20 text-rose-300 hover:bg-rose-500 hover:text-white">Remove</button>
+          </div>` : `<div class="border-2 border-dashed border-lime-500/25 rounded-xl p-4 flex items-center justify-center text-xs font-tech text-gray-500 h-[88px]">Empty Slot ${i + 1}</div>`;
       }
-      document.getElementById("deck-slots").innerHTML = slotsHtml;
+      document.getElementById("deck-slots").innerHTML = slots;
 
-      // Render Inventory Grid
       document.getElementById("inventory-grid").innerHTML = inventory.map(c => `
         <div class="rounded-xl bg-[#051b10] border ${c.staked ? 'border-amber-400' : c.inDeck ? 'border-lime-400' : 'border-white/15'} p-3 flex flex-col justify-between">
           <div>
-            <div class="h-28 rounded-lg overflow-hidden relative mb-2">
-              ${drawClean2DApe(c.cfg)}
-              <span class="absolute top-1.5 right-1.5 bg-black/80 text-white font-tech text-[10px] px-1.5 py-0.5 rounded">${c.uid}</span>
-              <span class="absolute bottom-1.5 left-1.5 ${c.pill} text-black font-tech font-bold text-[9px] px-2 py-0.5 rounded-full">${c.rarity}</span>
+            <div class="h-32 rounded-lg overflow-hidden relative mb-2">
+              ${mediaHtml(c.img, c.seed, c.video)}
+              <span class="absolute top-1.5 right-1.5 bg-black/80 text-white font-tech text-[10px] px-1.5 py-0.5 rounded z-20">${c.uid}</span>
+              <span class="absolute bottom-1.5 left-1.5 ${c.pill} text-black font-tech font-bold text-[9px] px-2 py-0.5 rounded-full z-20">${c.rarity}</span>
             </div>
-            <h4 class="font-tech font-bold text-xs text-white">${c.name}</h4>
+            <h4 class="font-tech font-bold text-xs text-white truncate">${c.name}</h4>
             <p class="text-[11px] font-tech text-gray-400">ATK ${c.atk} • HP ${c.hp}</p>
             <p class="text-[10px] font-tech text-amber-300 mt-0.5">Stake: +${c.rate.toFixed(2)} WAX/min</p>
           </div>
           <div class="grid grid-cols-2 gap-1.5 mt-3">
-            <button onclick="toggleDeck('${c.uid}')" class="py-1.5 rounded font-tech font-bold text-[10px] ${c.inDeck ? 'bg-lime-400 text-black' : 'bg-white/10 text-gray-200 hover:bg-lime-400/30'}">
-              ${c.inDeck ? 'IN DECK' : '+ DECK'}
-            </button>
-            <button onclick="toggleStake('${c.uid}')" class="py-1.5 rounded font-tech font-bold text-[10px] ${c.staked ? 'bg-amber-400 text-black' : 'bg-white/10 text-amber-300 hover:bg-amber-400/30'}">
-              ${c.staked ? 'UNSTAKE' : 'STAKE'}
-            </button>
+            <button onclick="toggleDeck('${c.uid}')" class="py-1.5 rounded font-tech font-bold text-[10px] ${c.inDeck ? 'bg-lime-400 text-black' : 'bg-white/10 text-gray-200 hover:bg-lime-400/30'}">${c.inDeck ? 'IN DECK' : '+ DECK'}</button>
+            <button onclick="toggleStake('${c.uid}')" class="py-1.5 rounded font-tech font-bold text-[10px] ${c.staked ? 'bg-amber-400 text-black' : 'bg-white/10 text-amber-300 hover:bg-amber-400/30'}">${c.staked ? 'UNSTAKE' : 'STAKE'}</button>
           </div>
-        </div>
-      `).join("");
+        </div>`).join("");
 
-      const totalRate = inventory.filter(c => c.staked).reduce((s, c) => s + c.rate, 0);
-      document.getElementById("stake-rate").innerText = totalRate.toFixed(2) + " WAX/min";
+      const rate = inventory.filter(c => c.staked).reduce((s, c) => s + c.rate, 0);
+      document.getElementById("stake-rate").innerText = rate.toFixed(2) + " WAX/min";
     }
 
     function toggleDeck(uid) {
-      const card = inventory.find(c => c.uid === uid);
-      if (card.staked) return alert("এই কার্ডটি Vault-এ Stake করা আছে! ডেকে নেওয়ার আগে Unstake করুন।");
-      if (!card.inDeck && inventory.filter(c => c.inDeck).length >= 3) return alert("একটি ডেকে সর্বোচ্চ ৩টি কার্ড রাখা যায়!");
-      card.inDeck = !card.inDeck;
+      const c = inventory.find(x => x.uid === uid);
+      if (c.staked) return alert("কার্ডটি Stake করা আছে! আগে Unstake করুন।");
+      if (!c.inDeck && inventory.filter(x => x.inDeck).length >= 3) return alert("সর্বোচ্চ ৩টি কার্ড ডেকে রাখা যায়!");
+      c.inDeck = !c.inDeck;
       renderVault();
     }
 
     function toggleStake(uid) {
-      const card = inventory.find(c => c.uid === uid);
-      if (!card.staked && card.inDeck) card.inDeck = false;
-      card.staked = !card.staked;
+      const c = inventory.find(x => x.uid === uid);
+      if (!c.staked && c.inDeck) c.inDeck = false;
+      c.staked = !c.staked;
       renderVault();
     }
 
-    // Live Staking Reward Ticker (runs every second)
     setInterval(() => {
-      const ratePerSec = inventory.filter(c => c.staked).reduce((s, c) => s + c.rate, 0) / 60;
-      if (ratePerSec > 0) {
-        pendingReward += ratePerSec;
+      const perSec = inventory.filter(c => c.staked).reduce((s, c) => s + c.rate, 0) / 60;
+      if (perSec > 0) {
+        pendingReward += perSec;
         document.getElementById("pending-reward").innerText = pendingReward.toFixed(4) + " WAX";
       }
     }, 1000);
 
     function claimRewards() {
       if (pendingReward <= 0) return;
-      balance += pendingReward;
-      lb[3].wax += pendingReward;
-      pendingReward = 0;
+      balance += pendingReward; lb[2].wax += pendingReward; pendingReward = 0;
       document.getElementById("pending-reward").innerText = "0.0000 WAX";
-      updateBalanceUI();
-      renderLB();
+      updateBalanceUI(); renderLB();
     }
 
     function updateBalanceUI() {
@@ -443,10 +529,9 @@
       document.getElementById("modal-bal").innerText = balance.toFixed(2);
     }
 
-    // 3v3 BATTLE LOGIC
     function openGameModal() {
       const deck = inventory.filter(c => c.inDeck);
-      if (deck.length === 0) return alert("খেলার জন্য কমপক্ষে ১টি (সেরা ৩টি) কার্ড Inventory থেকে Deck-এ যোগ করুন!");
+      if (deck.length === 0) return alert("কমপক্ষে ১টি কার্ড Inventory থেকে Deck-এ যোগ করুন!");
       document.getElementById("game-modal").classList.remove("hidden");
       start3v3();
     }
@@ -454,20 +539,21 @@
 
     function start3v3() {
       const deck = inventory.filter(c => c.inDeck);
+      const pool = templates.length ? templates : inventory;
       pTeam = deck.map(c => ({ ...c, curHp: c.hp }));
       eTeam = Array.from({ length: pTeam.length }, (_, i) => {
-        const t = templates[Math.floor(Math.random() * templates.length)];
-        return { ...t, uid: "#E" + (i + 1), curHp: Math.round(t.hp * 0.9), maxHp: Math.round(t.hp * 0.9), atk: Math.round(t.atk * 0.85) };
+        const t = pool[Math.floor(Math.random() * pool.length)];
+        return { ...t, uid: "#OPP-" + (i + 1), curHp: Math.round(t.hp * 0.9), maxHp: Math.round(t.hp * 0.9), atk: Math.round(t.atk * 0.85) };
       });
       pIdx = 0; eIdx = 0; skillReady = true; battleOver = false;
-      document.getElementById("battle-log").innerText = "3v3 Deck Battle শুরু! ATTACK বা কার্ড Switch করুন।";
+      document.getElementById("battle-log").innerText = "3v3 Battle শুরু! ATTACK বা কার্ড Switch করুন।";
       updateBattleUI();
     }
 
-    function switchPlayerCard(idx) {
-      if (battleOver || pTeam[idx].curHp <= 0 || idx === pIdx) return;
-      pIdx = idx;
-      document.getElementById("battle-log").innerText = `আপনি ${pTeam[pIdx].name} (${pTeam[pIdx].uid}) কার্ডে Switch করেছেন!`;
+    function switchPlayerCard(i) {
+      if (battleOver || pTeam[i].curHp <= 0 || i === pIdx) return;
+      pIdx = i;
+      document.getElementById("battle-log").innerText = `${pTeam[pIdx].name} মাঠে নেমেছে!`;
       updateBattleUI();
     }
 
@@ -475,38 +561,30 @@
       if (battleOver) return start3v3();
       if (isSpecial && !skillReady) return;
       const p = pTeam[pIdx], e = eTeam[eIdx];
-      const mult = isSpecial ? 1.5 : 1.0;
       skillReady = !isSpecial;
-
-      const pd = Math.round(p.atk * mult * (0.9 + Math.random() * 0.25));
+      const pd = Math.round(p.atk * (isSpecial ? 1.5 : 1) * (0.9 + Math.random() * 0.25));
       e.curHp = Math.max(0, e.curHp - pd);
       let msg = `${p.name} দিল ${pd} damage! `;
-
       if (e.curHp === 0) {
-        const nextE = eTeam.findIndex(c => c.curHp > 0);
-        if (nextE === -1) {
-          battleOver = true; balance += 1.5; lb[3].wins += 1; lb[3].wax += 1.5;
+        const nE = eTeam.findIndex(c => c.curHp > 0);
+        if (nE === -1) {
+          battleOver = true; balance += 1.5; lb[2].wins += 1; lb[2].wax += 1.5;
           updateBalanceUI(); renderLB();
-          document.getElementById("battle-log").innerText = `VICTORY! প্রতিপক্ষের ৩টি কার্ডই পরাজিত! আপনি +1.5 WAX জিতেছেন!`;
+          document.getElementById("battle-log").innerText = `VICTORY! আপনি +1.5 WAX জিতেছেন!`;
           updateBattleUI(); return;
-        } else {
-          eIdx = nextE;
-          msg += `প্রতিপক্ষের পরের কার্ড ${eTeam[eIdx].name} নামল! `;
         }
+        eIdx = nE; msg += `প্রতিপক্ষের ${eTeam[eIdx].name} নামল!`;
       } else {
         const ed = Math.round(e.atk * (0.85 + Math.random() * 0.3));
         p.curHp = Math.max(0, p.curHp - ed);
-        msg += `প্রতিপক্ষ ফেরত দিল ${ed} damage।`;
+        msg += `প্রতিপক্ষ দিল ${ed} damage।`;
         if (p.curHp === 0) {
-          const nextP = pTeam.findIndex(c => c.curHp > 0);
-          if (nextP === -1) {
-            battleOver = true;
-            document.getElementById("battle-log").innerText = `DEFEATED! আপনার ডেক শেষ—নতুন ম্যাচ খেলুন!`;
+          const nP = pTeam.findIndex(c => c.curHp > 0);
+          if (nP === -1) {
+            battleOver = true; document.getElementById("battle-log").innerText = "DEFEATED! আবার চেষ্টা করুন।";
             updateBattleUI(); return;
-          } else {
-            pIdx = nextP;
-            msg += ` আপনার ${pTeam[pIdx].name} ডেক থেকে নামল!`;
           }
+          pIdx = nP; msg += ` আপনার ${pTeam[pIdx].name} নামল!`;
         }
       }
       document.getElementById("battle-log").innerText = msg;
@@ -515,13 +593,12 @@
 
     function updateBattleUI() {
       const p = pTeam[pIdx], e = eTeam[eIdx];
-      document.getElementById("p-art").innerHTML = drawClean2DApe(p.cfg);
+      document.getElementById("p-art").innerHTML = mediaHtml(p.img, p.seed, p.video);
       document.getElementById("p-name").innerText = `${p.name} (${p.uid})`;
       document.getElementById("p-atk").innerText = p.atk;
       document.getElementById("p-hp").innerText = p.curHp;
       document.getElementById("p-bar").style.width = (p.curHp / p.hp) * 100 + "%";
-
-      document.getElementById("e-art").innerHTML = drawClean2DApe(e.cfg);
+      document.getElementById("e-art").innerHTML = mediaHtml(e.img, e.seed, e.video);
       document.getElementById("e-name").innerText = `${e.name} (${e.uid})`;
       document.getElementById("e-atk").innerText = e.atk;
       document.getElementById("e-hp").innerText = e.curHp;
@@ -529,47 +606,40 @@
 
       const sBtn = document.getElementById("skill-btn");
       sBtn.disabled = !skillReady;
-      sBtn.innerText = skillReady ? "SPECIAL SKILL (1.5x)" : "RECHARGING (Use Attack)";
-      sBtn.className = skillReady
-        ? "w-full py-2.5 rounded-lg border border-amber-400 text-amber-300 hover:bg-amber-400 hover:text-black font-tech font-bold text-xs transition"
-        : "w-full py-2.5 rounded-lg border border-gray-600 text-gray-500 font-tech font-bold text-xs cursor-not-allowed";
+      sBtn.innerText = skillReady ? "SPECIAL SKILL (1.5x)" : "RECHARGING";
+      sBtn.className = skillReady ? "w-full py-2.5 rounded-lg border border-amber-400 text-amber-300 hover:bg-amber-400 hover:text-black font-tech font-bold text-xs" : "w-full py-2.5 rounded-lg border border-gray-600 text-gray-500 font-tech font-bold text-xs cursor-not-allowed";
 
       document.getElementById("p-team-strip").innerHTML = pTeam.map((c, i) => `
         <div onclick="switchPlayerCard(${i})" class="cursor-pointer p-1.5 rounded-lg border ${i === pIdx ? 'border-lime-400 bg-lime-400/15' : 'border-white/10 bg-black/40'} ${c.curHp === 0 ? 'opacity-35 grayscale' : ''}">
-          <div class="text-[10px] font-tech font-bold text-white truncate">${c.name}</div>
-          <div class="text-[9px] font-tech text-lime-300">HP: ${c.curHp}</div>
-        </div>
-      `).join("");
-
+          <div class="text-[10px] font-tech font-bold text-white truncate">${c.name}</div><div class="text-[9px] font-tech text-lime-300">HP: ${c.curHp}</div>
+        </div>`).join("");
       document.getElementById("e-team-strip").innerHTML = eTeam.map((c, i) => `
         <div class="p-1.5 rounded-lg border ${i === eIdx ? 'border-rose-400 bg-rose-500/15' : 'border-white/10 bg-black/40'} ${c.curHp === 0 ? 'opacity-35 grayscale' : ''}">
-          <div class="text-[10px] font-tech font-bold text-white truncate">${c.name}</div>
-          <div class="text-[9px] font-tech text-rose-300">HP: ${c.curHp}</div>
-        </div>
-      `).join("");
+          <div class="text-[10px] font-tech font-bold text-white truncate">${c.name}</div><div class="text-[9px] font-tech text-rose-300">HP: ${c.curHp}</div>
+        </div>`).join("");
     }
 
     function renderLB() {
-      const sorted = [...lb].sort((a, b) => b.wins - a.wins);
-      document.getElementById("lb-body").innerHTML = sorted.map((u, i) => `
-        <tr class="${u.name.includes('You') ? 'text-lime-300 font-bold' : ''}">
+      const s = [...lb].sort((a, b) => b.wins - a.wins);
+      document.getElementById("lb-body").innerHTML = s.map((u, i) => `
+        <tr class="${u.name === currentWallet ? 'text-lime-300 font-bold' : ''}">
           <td class="py-1.5"><span class="bg-amber-400/20 text-amber-300 px-1.5 rounded">${i + 1}</span></td>
-          <td class="py-1.5">${u.name}</td>
-          <td class="py-1.5">${u.wins}</td>
-          <td class="py-1.5 text-right text-lime-400">${u.wax.toFixed(2)} WAX</td>
-        </tr>
-      `).join("");
+          <td class="py-1.5">${u.name}</td><td class="py-1.5">${u.wins}</td><td class="py-1.5 text-right text-lime-400">${u.wax.toFixed(2)} WAX</td>
+        </tr>`).join("");
     }
 
-    function toggleWallet() {
-      const el = document.getElementById("wallet-btn");
-      el.innerText = el.innerText === "Connect Wallet" ? "apeplayer.wam" : "Connect Wallet";
+    function openWalletModal() { document.getElementById("wallet-modal").classList.remove("hidden"); }
+    function applyWallet() {
+      const v = document.getElementById("wallet-input").value.trim();
+      if (!v) return;
+      document.getElementById("wallet-modal").classList.add("hidden");
+      loadWalletData(v);
     }
 
-    renderShowcase();
-    renderVault();
-    renderLB();
-    updateBalanceUI();
+    (async function init() {
+      await loadCollection();
+      await loadWalletData(currentWallet);
+    })();
   </script>
 </body>
 </html>
