@@ -42,13 +42,14 @@
         </div>
       </a>
 
-      <nav class="hidden lg:flex items-center gap-7 font-tech text-sm font-semibold text-gray-200">
+      <nav class="hidden lg:flex items-center gap-6 font-tech text-sm font-semibold text-gray-200">
         <a href="#home" class="text-lime-400 border-b-2 border-lime-400 pb-0.5">Home</a>
-        <a href="#arena" class="hover:text-lime-400 transition">Game</a>
-        <a href="#collection" class="hover:text-lime-400 transition">NFT Collection</a>
-        <a href="#vault" class="hover:text-lime-400 transition">Vault & Staking</a>
+        <a href="#collection" class="hover:text-lime-400 transition">NFTs</a>
+        <a href="#vault" class="hover:text-lime-400 transition">Vault</a>
+        <a href="#arena" class="hover:text-lime-400 transition">Arena</a>
+        <a href="#buy-nft" class="text-amber-300 hover:text-amber-200 transition">Buy NFTs</a>
+        <a href="#roadmap" class="hover:text-lime-400 transition">Roadmap</a>
         <a href="#leaderboard" class="hover:text-lime-400 transition">Leaderboard</a>
-        <a href="#community" class="hover:text-lime-400 transition">About</a>
       </nav>
 
       <div class="flex items-center gap-3">
@@ -66,9 +67,8 @@
     </div>
   </header>
 
-  <!-- 1. HERO SECTION (CUSTOM JUNGLE TEMPLE & KING APE ARTWORK) -->
+  <!-- 1. HERO SECTION -->
   <section id="home" class="relative border-b-2 border-lime-500/30 overflow-hidden bg-[#041d11]">
-    <!-- Lush 2D Jungle & Mayan Ruins Backdrop -->
     <svg viewBox="0 0 1440 500" preserveAspectRatio="xMidYMid slice" class="absolute inset-0 w-full h-full pointer-events-none">
       <defs>
         <linearGradient id="skyG" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0ea5e9" stop-opacity="0.45"/><stop offset="45%" stop-color="#059669" stop-opacity="0.55"/><stop offset="100%" stop-color="#022c22"/></linearGradient>
@@ -77,26 +77,21 @@
       <rect width="1440" height="500" fill="#032619"/>
       <rect width="1440" height="500" fill="url(#skyG)"/>
       <rect width="1440" height="500" fill="url(#sunG)"/>
-      <!-- Jungle Canopy Hills -->
       <path d="M0,330 Q220,230 460,320 T960,300 T1440,340 L1440,500 L0,500 Z" fill="#064e3b" opacity="0.75"/>
-      <!-- Stepped Mayan Pyramids -->
       <g fill="#043828" stroke="#0f766e" stroke-width="1.5" opacity="0.9">
         <polygon points="190,500 245,330 415,330 470,500"/><rect x="260" y="290" width="140" height="40"/><rect x="290" y="254" width="80" height="36"/><rect x="312" y="226" width="36" height="28"/>
         <polygon points="970,500 1025,315 1195,315 1250,500"/><rect x="1040" y="275" width="140" height="40"/><rect x="1070" y="240" width="80" height="35"/><rect x="1092" y="212" width="36" height="28"/>
       </g>
-      <!-- Hanging Vines & Palm Fronds Framing Edges -->
       <g fill="#15803d" opacity="0.9">
         <path d="M0,0 C140,35 160,150 35,215 C95,135 65,70 0,55 Z"/>
         <path d="M0,155 C165,195 175,330 45,420 C115,315 80,230 0,215 Z"/>
         <path d="M1440,0 C1300,35 1280,150 1405,215 C1345,135 1375,70 1440,55 Z"/>
         <path d="M1440,155 C1275,195 1265,330 1395,420 C1325,315 1360,230 1440,215 Z"/>
       </g>
-      <path d="M120,0 Q135,90 110,170 M1320,0 Q1305,85 1330,165" stroke="#16a34a" stroke-width="3" fill="none" opacity="0.6"/>
       <rect width="1440" height="500" fill="rgba(2, 12, 6, 0.35)"/>
     </svg>
 
     <div class="max-w-7xl mx-auto px-6 py-10 md:py-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
-      <!-- Left Content -->
       <div class="lg:col-span-4 space-y-4">
         <h1 class="font-comic text-6xl md:text-[70px] leading-[0.88] drop-shadow-[0_6px_14px_rgba(0,0,0,0.95)]">
           <span class="text-lime-400 block -rotate-2">HAXED APE</span>
@@ -111,39 +106,30 @@
             <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M6 9a5 5 0 00-5 5v2a3 3 0 005.2 2l2.1-2h7.4l2.1 2A3 3 0 0023 16v-2a5 5 0 00-5-5H6zm2 2h2v2h2v2h-2v2H8v-2H6v-2h2v-2zm8.5 1a1.5 1.5 0 110 3 1.5 1.5 0 010-3zm3 2a1.5 1.5 0 110 3 1.5 1.5 0 010-3z"/></svg>
             PLAY NOW
           </button>
-          <a href="#collection" class="px-5 py-2.5 rounded-full border border-lime-400/70 bg-black/55 hover:bg-lime-400/15 text-white font-tech font-bold text-sm transition flex items-center gap-2">
-            <svg class="w-4 h-4 text-lime-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
-            EXPLORE NFTs
+          <a href="https://wax.atomichub.io/market?collection_name=doodlemaster" target="_blank" class="px-5 py-2.5 rounded-full border-2 border-amber-400 bg-amber-400/15 hover:bg-amber-400 hover:text-black text-amber-300 font-tech font-bold text-sm transition flex items-center gap-2">
+            BUY HAXED NFTs
           </a>
         </div>
       </div>
 
-      <!-- Center Custom Hero King Ape Artwork -->
       <div class="lg:col-span-4 flex justify-center">
         <div id="hero-ape" class="w-72 h-72 md:w-80 md:h-80 drop-shadow-[0_18px_28px_rgba(0,0,0,0.9)]"></div>
       </div>
 
-      <!-- Right Quote + 3 Features -->
       <div class="lg:col-span-4 space-y-3">
         <p class="font-comic text-2xl text-lime-400 text-right hidden lg:block leading-tight -rotate-3 mb-2 drop-shadow">
           IT'S NOT JUST AN NFT... <span class="text-white block">IT'S A MOVEMENT!</span>
         </p>
         <div class="card-panel p-3.5 rounded-xl flex items-center gap-3.5 backdrop-blur-sm">
-          <div class="w-10 h-10 rounded-lg bg-lime-400/15 border border-lime-400/45 flex items-center justify-center text-lime-400 shrink-0">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-6 6"/></svg>
-          </div>
+          <div class="w-10 h-10 rounded-lg bg-lime-400/15 border border-lime-400/45 flex items-center justify-center text-lime-400 shrink-0"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-6 6"/></svg></div>
           <div><h3 class="font-tech font-bold text-white text-sm">NFT Collection</h3><p id="api-status" class="text-xs text-lime-300">Syncing collection...</p></div>
         </div>
         <div class="card-panel p-3.5 rounded-xl flex items-center gap-3.5 backdrop-blur-sm">
-          <div class="w-10 h-10 rounded-lg bg-lime-400/15 border border-lime-400/45 flex items-center justify-center text-lime-400 shrink-0">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14.5 17.5L3 6V3h3l11.5 11.5M19 5L5 19"/></svg>
-          </div>
+          <div class="w-10 h-10 rounded-lg bg-lime-400/15 border border-lime-400/45 flex items-center justify-center text-lime-400 shrink-0"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14.5 17.5L3 6V3h3l11.5 11.5M19 5L5 19"/></svg></div>
           <div><h3 class="font-tech font-bold text-white text-sm">3v3 Battle Arena</h3><p class="text-xs text-gray-300">Fight & Win Real Rewards</p></div>
         </div>
         <div class="card-panel p-3.5 rounded-xl flex items-center gap-3.5 backdrop-blur-sm">
-          <div class="w-10 h-10 rounded-lg bg-lime-400/15 border border-lime-400/45 flex items-center justify-center text-lime-400 shrink-0">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9 10h6"/></svg>
-          </div>
+          <div class="w-10 h-10 rounded-lg bg-lime-400/15 border border-lime-400/45 flex items-center justify-center text-lime-400 shrink-0"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9 10h6"/></svg></div>
           <div><h3 class="font-tech font-bold text-white text-sm">Play-to-Earn & Stake</h3><p class="text-xs text-gray-300">Earn WAX & NFT Rewards</p></div>
         </div>
       </div>
@@ -203,7 +189,7 @@
     </div>
   </section>
 
-  <!-- 4. BATTLE ARENA BAND (CUSTOM FIGHTING APES, TORCHES & VS SCENE) -->
+  <!-- 4. BATTLE ARENA BAND -->
   <section id="arena" class="relative py-10 border-b border-lime-500/25 overflow-hidden bg-gradient-to-r from-[#020e07] via-[#0c3b23] to-[#020e07]">
     <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-7 items-center relative z-10">
       <div class="lg:col-span-3 space-y-4">
@@ -221,66 +207,123 @@
         </button>
       </div>
 
-      <!-- Custom 2D Battle Scene Artwork -->
       <div id="arena-scene" class="lg:col-span-5 rounded-2xl overflow-hidden border border-lime-500/30 bg-black/40 shadow-2xl"></div>
 
-      <!-- Right 4 Highlights -->
       <div class="lg:col-span-4 space-y-2.5">
-        <div class="card-panel px-4 py-2.5 rounded-xl flex items-center gap-3">
-          <span class="w-8 h-8 rounded-full bg-lime-400/15 border border-lime-400/45 flex items-center justify-center text-lime-400 shrink-0"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14.5 17.5L3 6V3h3l11.5 11.5"/></svg></span>
-          <div><h4 class="font-tech font-bold text-white text-xs">3v3 Card Battles</h4><p class="text-[11px] text-gray-400">Strategic Deck • Real Rewards</p></div>
+        <div class="card-panel px-4 py-2.5 rounded-xl flex items-center gap-3"><span class="w-8 h-8 rounded-full bg-lime-400/15 border border-lime-400/45 flex items-center justify-center text-lime-400 shrink-0"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14.5 17.5L3 6V3h3l11.5 11.5"/></svg></span><div><h4 class="font-tech font-bold text-white text-xs">3v3 Card Battles</h4><p class="text-[11px] text-gray-400">Strategic Deck • Real Rewards</p></div></div>
+        <div class="card-panel px-4 py-2.5 rounded-xl flex items-center gap-3"><span class="w-8 h-8 rounded-full bg-lime-400/15 border border-lime-400/45 flex items-center justify-center text-lime-400 shrink-0"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></span><div><h4 class="font-tech font-bold text-white text-xs">Rarity Boost</h4><p class="text-[11px] text-gray-400">Use your NFT's special skills</p></div></div>
+        <div class="card-panel px-4 py-2.5 rounded-xl flex items-center gap-3"><span class="w-8 h-8 rounded-full bg-lime-400/15 border border-lime-400/45 flex items-center justify-center text-lime-400 shrink-0"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M9 11h6"/></svg></span><div><h4 class="font-tech font-bold text-white text-xs">WAX Rewards</h4><p class="text-[11px] text-gray-400">Get rewarded in WAX tokens</p></div></div>
+        <div class="card-panel px-4 py-2.5 rounded-xl flex items-center gap-3"><span class="w-8 h-8 rounded-full bg-lime-400/15 border border-lime-400/45 flex items-center justify-center text-lime-400 shrink-0"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 01-10 0V4z"/></svg></span><div><h4 class="font-tech font-bold text-white text-xs">Seasonal Events</h4><p class="text-[11px] text-gray-400">Special tournaments & prizes</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. BUY HAXED SOCIETY NFTs BANNER -->
+  <section id="buy-nft" class="py-10 border-b border-lime-500/25 bg-gradient-to-r from-[#062415] via-[#0b3821] to-[#062415]">
+    <div class="max-w-7xl mx-auto px-6 flex flex-col lg:flex-row items-center justify-between gap-6">
+      <div class="space-y-2 text-center lg:text-left">
+        <span class="inline-block px-3 py-0.5 rounded-full bg-amber-400/20 border border-amber-400/50 text-amber-300 font-tech text-[11px] font-bold tracking-wider">OFFICIAL WAX MARKETPLACE</span>
+        <h2 class="font-comic text-4xl md:text-5xl text-white">BUY <span class="text-lime-400">HAXED APE SOCIETY</span> NFTs</h2>
+        <p class="text-xs sm:text-sm text-gray-300 max-w-2xl">
+          Don't have a battle deck yet? Grab official Haxed Ape NFTs directly on AtomicHub or NeftyBlocks to unlock 3v3 Battles and Vault Staking rewards!
+        </p>
+      </div>
+      <div class="flex flex-wrap justify-center gap-3 shrink-0">
+        <a href="https://wax.atomichub.io/market?collection_name=doodlemaster" target="_blank" class="btn-lime px-6 py-3 rounded-full font-tech font-bold text-sm flex items-center gap-2">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4zM3 6h18M16 10a4 4 0 01-8 0"/></svg>
+          BUY ON ATOMICHUB
+        </a>
+        <a href="https://wax.atomichub.io/explorer/collection/wax-mainnet/doodlemaster" target="_blank" class="px-5 py-3 rounded-full border border-lime-400/70 bg-black/45 hover:bg-lime-400/15 text-white font-tech font-bold text-sm transition">
+          VIEW COLLECTION
+        </a>
+        <a href="https://neftyblocks.com/collection/doodlemaster" target="_blank" class="px-5 py-3 rounded-full border border-amber-400/70 bg-black/45 hover:bg-amber-400 hover:text-black text-amber-300 font-tech font-bold text-sm transition">
+          NEFTYBLOCKS
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. ROADMAP & UPCOMING FUTURE -->
+  <section id="roadmap" class="py-14 border-b border-lime-500/25 bg-[#020d07]">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="text-center max-w-2xl mx-auto mb-10 space-y-2">
+        <span class="font-tech text-xs tracking-[0.25em] text-lime-400 font-bold uppercase">UPCOMING FUTURE</span>
+        <h2 class="font-comic text-5xl text-white">PROJECT <span class="text-lime-400">ROADMAP</span></h2>
+        <p class="text-xs sm:text-sm text-gray-400">Our step-by-step vision to build the ultimate Play-to-Earn NFT Card Game ecosystem on the WAX Blockchain.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+        <!-- Phase 1 -->
+        <div class="card-panel rounded-2xl p-5 border-2 border-lime-400 relative">
+          <span class="inline-block px-2.5 py-0.5 rounded-full bg-lime-400 text-black font-tech font-bold text-[10px] mb-3">PHASE 1 • LIVE NOW</span>
+          <h3 class="font-comic text-2xl text-white mb-3">JUNGLE AWAKENING</h3>
+          <ul class="space-y-2 text-xs text-gray-300 font-tech">
+            <li class="flex items-start gap-2"><span class="text-lime-400">✓</span> Official Website & 2D Art Launch</li>
+            <li class="flex items-start gap-2"><span class="text-lime-400">✓</span> AtomicHub Collection Sync</li>
+            <li class="flex items-start gap-2"><span class="text-lime-400">✓</span> 3v3 Card Battle Arena Demo</li>
+            <li class="flex items-start gap-2"><span class="text-lime-400">✓</span> Inventory & Staking Vault UI</li>
+          </ul>
         </div>
-        <div class="card-panel px-4 py-2.5 rounded-xl flex items-center gap-3">
-          <span class="w-8 h-8 rounded-full bg-lime-400/15 border border-lime-400/45 flex items-center justify-center text-lime-400 shrink-0"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></span>
-          <div><h4 class="font-tech font-bold text-white text-xs">Rarity Boost</h4><p class="text-[11px] text-gray-400">Use your NFT's special skills</p></div>
+
+        <!-- Phase 2 -->
+        <div class="card-panel rounded-2xl p-5 border border-amber-400/60 relative">
+          <span class="inline-block px-2.5 py-0.5 rounded-full bg-amber-400/20 border border-amber-400 text-amber-300 font-tech font-bold text-[10px] mb-3">PHASE 2 • UPCOMING</span>
+          <h3 class="font-comic text-2xl text-amber-300 mb-3">WEB3 & REAL REWARDS</h3>
+          <ul class="space-y-2 text-xs text-gray-300 font-tech">
+            <li class="flex items-start gap-2"><span class="text-amber-300">▸</span> WAX Cloud Wallet & Anchor Login</li>
+            <li class="flex items-start gap-2"><span class="text-amber-300">▸</span> On-Chain WAX & Token Payouts</li>
+            <li class="flex items-start gap-2"><span class="text-amber-300">▸</span> Locked Game Card Whitelist</li>
+            <li class="flex items-start gap-2"><span class="text-amber-300">▸</span> Official Pack Drops on AtomicHub</li>
+          </ul>
         </div>
-        <div class="card-panel px-4 py-2.5 rounded-xl flex items-center gap-3">
-          <span class="w-8 h-8 rounded-full bg-lime-400/15 border border-lime-400/45 flex items-center justify-center text-lime-400 shrink-0"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M9 11h6"/></svg></span>
-          <div><h4 class="font-tech font-bold text-white text-xs">WAX Rewards</h4><p class="text-[11px] text-gray-400">Get rewarded in WAX tokens</p></div>
+
+        <!-- Phase 3 -->
+        <div class="card-panel rounded-2xl p-5 border border-sky-400/40 relative">
+          <span class="inline-block px-2.5 py-0.5 rounded-full bg-sky-400/15 border border-sky-400/50 text-sky-300 font-tech font-bold text-[10px] mb-3">PHASE 3 • FUTURE</span>
+          <h3 class="font-comic text-2xl text-sky-300 mb-3">PVP & TOKEN ECONOMY</h3>
+          <ul class="space-y-2 text-xs text-gray-300 font-tech">
+            <li class="flex items-start gap-2"><span class="text-sky-300">▸</span> Live 1v1 & 3v3 PvP Matchmaking</li>
+            <li class="flex items-start gap-2"><span class="text-sky-300">▸</span> Card Blends & Power Upgrades</li>
+            <li class="flex items-start gap-2"><span class="text-sky-300">▸</span> Native Token Pool on Alcor DEX</li>
+            <li class="flex items-start gap-2"><span class="text-sky-300">▸</span> Seasonal Leaderboard Prizes</li>
+          </ul>
         </div>
-        <div class="card-panel px-4 py-2.5 rounded-xl flex items-center gap-3">
-          <span class="w-8 h-8 rounded-full bg-lime-400/15 border border-lime-400/45 flex items-center justify-center text-lime-400 shrink-0"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 01-10 0V4z"/></svg></span>
-          <div><h4 class="font-tech font-bold text-white text-xs">Seasonal Events</h4><p class="text-[11px] text-gray-400">Special tournaments & prizes</p></div>
+
+        <!-- Phase 4 -->
+        <div class="card-panel rounded-2xl p-5 border border-purple-400/40 relative">
+          <span class="inline-block px-2.5 py-0.5 rounded-full bg-purple-400/15 border border-purple-400/50 text-purple-300 font-tech font-bold text-[10px] mb-3">PHASE 4 • EXPANSION</span>
+          <h3 class="font-comic text-2xl text-purple-300 mb-3">JUNGLE METAVERSE</h3>
+          <ul class="space-y-2 text-xs text-gray-300 font-tech">
+            <li class="flex items-start gap-2"><span class="text-purple-300">▸</span> Co-Op Jungle Boss Raids</li>
+            <li class="flex items-start gap-2"><span class="text-purple-300">▸</span> Clan & Guild Territory Wars</li>
+            <li class="flex items-start gap-2"><span class="text-purple-300">▸</span> Mobile-Optimized Web3 App</li>
+            <li class="flex items-start gap-2"><span class="text-purple-300">▸</span> Partner WAX Collection Collabs</li>
+          </ul>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 5. HOW TO PLAY | LEADERBOARD | JOIN COMMUNITY -->
+  <!-- 7. HOW TO PLAY | LEADERBOARD | JOIN COMMUNITY -->
   <section id="howto" class="py-10 bg-[#020c06]">
     <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
       <div class="lg:col-span-5 space-y-5">
         <h3 class="font-comic text-2xl text-white tracking-wider">HOW TO PLAY</h3>
         <div class="flex items-start justify-between gap-1 text-center">
-          <div class="flex-1">
-            <div class="w-12 h-12 mx-auto rounded-full border-2 border-lime-400 bg-lime-400/10 flex items-center justify-center text-lime-400"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M16 12h2"/></svg></div>
-            <p class="font-tech font-bold text-[11px] text-white mt-2">1. Connect Wallet</p><p class="text-[10px] text-gray-400">Use WAX Wallet to start.</p>
-          </div>
+          <div class="flex-1"><div class="w-12 h-12 mx-auto rounded-full border-2 border-lime-400 bg-lime-400/10 flex items-center justify-center text-lime-400"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M16 12h2"/></svg></div><p class="font-tech font-bold text-[11px] text-white mt-2">1. Connect Wallet</p><p class="text-[10px] text-gray-400">Use WAX Wallet to start.</p></div>
           <span class="text-lime-400 font-bold mt-3">→</span>
-          <div class="flex-1">
-            <div class="w-12 h-12 mx-auto rounded-full border-2 border-lime-400 bg-lime-400/10 flex items-center justify-center text-lime-400"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6"/></svg></div>
-            <p class="font-tech font-bold text-[11px] text-white mt-2">2. Choose NFTs</p><p class="text-[10px] text-gray-400">Build your 3-card deck.</p>
-          </div>
+          <div class="flex-1"><div class="w-12 h-12 mx-auto rounded-full border-2 border-lime-400 bg-lime-400/10 flex items-center justify-center text-lime-400"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6"/></svg></div><p class="font-tech font-bold text-[11px] text-white mt-2">2. Choose NFTs</p><p class="text-[10px] text-gray-400">Build your 3-card deck.</p></div>
           <span class="text-lime-400 font-bold mt-3">→</span>
-          <div class="flex-1">
-            <div class="w-12 h-12 mx-auto rounded-full border-2 border-lime-400 bg-lime-400/10 flex items-center justify-center text-lime-400"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14.5 17.5L3 6V3h3l11.5 11.5M19 5L5 19"/></svg></div>
-            <p class="font-tech font-bold text-[11px] text-white mt-2">3. Battle & Win</p><p class="text-[10px] text-gray-400">Fight and earn rewards.</p>
-          </div>
+          <div class="flex-1"><div class="w-12 h-12 mx-auto rounded-full border-2 border-lime-400 bg-lime-400/10 flex items-center justify-center text-lime-400"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14.5 17.5L3 6V3h3l11.5 11.5M19 5L5 19"/></svg></div><p class="font-tech font-bold text-[11px] text-white mt-2">3. Battle & Win</p><p class="text-[10px] text-gray-400">Fight and earn rewards.</p></div>
           <span class="text-lime-400 font-bold mt-3">→</span>
-          <div class="flex-1">
-            <div class="w-12 h-12 mx-auto rounded-full border-2 border-lime-400 bg-lime-400/10 flex items-center justify-center text-lime-400"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M9 11h6"/></svg></div>
-            <p class="font-tech font-bold text-[11px] text-white mt-2">4. Claim Rewards</p><p class="text-[10px] text-gray-400">Get WAX & NFT prizes.</p>
-          </div>
+          <div class="flex-1"><div class="w-12 h-12 mx-auto rounded-full border-2 border-lime-400 bg-lime-400/10 flex items-center justify-center text-lime-400"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M9 11h6"/></svg></div><p class="font-tech font-bold text-[11px] text-white mt-2">4. Claim Rewards</p><p class="text-[10px] text-gray-400">Get WAX & NFT prizes.</p></div>
         </div>
         <div class="text-center"><button onclick="openGameModal()" class="btn-lime px-8 py-2 rounded-full font-tech font-bold text-sm">PLAY NOW</button></div>
       </div>
 
       <div id="leaderboard" class="lg:col-span-4 lg:border-l lg:border-r border-lime-500/15 lg:px-5">
         <div class="flex justify-between items-center mb-3">
-          <h3 class="font-comic text-2xl text-amber-400 flex items-center gap-2">
-            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M5 16L3 5l5.5 5L12 4l3.5 6L21 5l-2 11H5zm0 2h14v2H5v-2z"/></svg>
-            LEADERBOARD
-          </h3>
+          <h3 class="font-comic text-2xl text-amber-400 flex items-center gap-2"><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M5 16L3 5l5.5 5L12 4l3.5 6L21 5l-2 11H5zm0 2h14v2H5v-2z"/></svg>LEADERBOARD</h3>
           <span class="text-[11px] text-gray-400 font-tech">Season 1</span>
         </div>
         <table class="w-full text-xs font-tech">
@@ -305,11 +348,8 @@
   <!-- FOOTER -->
   <footer class="border-t border-lime-500/20 bg-[#010704] py-4 px-6 text-xs font-tech">
     <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-3">
-      <div class="flex items-center gap-2">
-        <div id="footer-logo" class="w-8 h-8 rounded-full border border-lime-400 overflow-hidden"></div>
-        <span class="font-comic text-lg text-lime-400">HAXED APE <span class="text-white">SOCIETY</span></span>
-      </div>
-      <div class="flex flex-wrap gap-5 text-gray-400"><a href="#home">Home</a><a href="#arena">Game</a><a href="#collection">NFT Collection</a><a href="#vault">Vault</a><a href="#leaderboard">Leaderboard</a></div>
+      <div class="flex items-center gap-2"><div id="footer-logo" class="w-8 h-8 rounded-full border border-lime-400 overflow-hidden"></div><span class="font-comic text-lg text-lime-400">HAXED APE <span class="text-white">SOCIETY</span></span></div>
+      <div class="flex flex-wrap gap-5 text-gray-400"><a href="#home">Home</a><a href="#arena">Game</a><a href="#collection">NFTs</a><a href="#buy-nft">Buy NFTs</a><a href="#roadmap">Roadmap</a><a href="#leaderboard">Leaderboard</a></div>
       <div class="text-gray-400">Powered by <span class="text-white font-bold">WAX</span></div>
       <div class="text-lime-400">Play • Collect • Earn • Be Haxed</div>
     </div>
@@ -408,7 +448,6 @@
       LEGENDARY: { pill: "bg-amber-500",   border: "border-amber-400",   rate: 1.20 }
     };
 
-    // Custom Brand-New 2D Cel-Shaded Ape Artwork Generator
     function drawApeArt({ bg = "transparent", bg2 = "transparent", shirt = "#dc2626", hat = "crown", glass = "#22c55e", chain = false, patch = false, badge = false, weapon = "" }) {
       let top = "";
       if (hat === "crown") top = `<path d="M74,64 L66,28 L96,46 L120,18 L144,46 L174,28 L166,64 Z" fill="#facc15" stroke="#18181b" stroke-width="3.5" stroke-linejoin="round"/><circle cx="120" cy="46" r="4.5" fill="#ef4444"/><circle cx="92" cy="50" r="3.5" fill="#3b82f6"/><circle cx="148" cy="50" r="3.5" fill="#22c55e"/>`;
@@ -427,23 +466,15 @@
       return `<svg viewBox="0 0 240 240" class="w-full h-full"><defs><linearGradient id="bg${hat}${shirt.slice(1)}" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${bg}"/><stop offset="100%" stop-color="${bg2}"/></linearGradient></defs><rect width="240" height="240" fill="url(#bg${hat}${shirt.slice(1)})"/>${wp}<path d="M32,240 C38,184 68,164 120,164 C172,164 202,184 208,240 Z" fill="${shirt}" stroke="#18181b" stroke-width="3.5"/>${goldChain}<path d="M98,140 L142,140 L144,168 Q120,178 96,168 Z" fill="#5c3317" stroke="#18181b" stroke-width="3"/><path d="M68,92 C50,90 48,122 68,122 Z" fill="#5c3317" stroke="#18181b" stroke-width="3.5"/><path d="M172,92 C190,90 192,122 172,122 Z" fill="#5c3317" stroke="#18181b" stroke-width="3.5"/><path d="M66,110 C62,60 90,46 120,46 C150,46 178,60 174,110 C174,136 154,154 120,154 C86,154 66,136 66,110 Z" fill="#4a2810" stroke="#18181b" stroke-width="3.5"/><path d="M76,96 C76,76 96,72 114,80 C118,82 122,82 126,80 C144,72 164,76 164,96 C164,108 152,112 140,112 L100,112 C88,112 76,108 76,96 Z" fill="#e6b88a"/><path d="M78,122 C78,106 98,103 120,103 C142,103 162,106 162,122 C162,144 144,156 120,156 C96,156 78,144 78,122 Z" fill="#edd0b0" stroke="#18181b" stroke-width="3"/><path d="M98,134 Q120,141 142,132" fill="none" stroke="#18181b" stroke-width="3" stroke-linecap="round"/><line x1="132" y1="135" x2="162" y2="143" stroke="#f8fafc" stroke-width="4.5" stroke-linecap="round"/><circle cx="163" cy="143" r="2.5" fill="#f97316"/>${eyes}${top}</svg>`;
     }
 
-    // Render Brand-New Hero King Ape, Logo, and Battle Arena Scene Artwork
-    const heroKingSvg = drawApeArt({ shirt: "#dc2626", hat: "crown", glass: "#22c55e", chain: true, badge: true });
-    document.getElementById("hero-ape").innerHTML = heroKingSvg;
+    document.getElementById("hero-ape").innerHTML = drawApeArt({ shirt: "#dc2626", hat: "crown", glass: "#22c55e", chain: true, badge: true });
     document.getElementById("nav-logo").innerHTML = drawApeArt({ bg: "#064e3b", bg2: "#022c22", shirt: "#dc2626", hat: "crown", glass: "#22c55e", chain: true });
     document.getElementById("footer-logo").innerHTML = drawApeArt({ bg: "#064e3b", bg2: "#022c22", shirt: "#dc2626", hat: "crown", glass: "#22c55e" });
-
     document.getElementById("arena-scene").innerHTML = `
       <div class="relative h-48 md:h-52 w-full bg-gradient-to-b from-[#064e3b] via-[#052e16] to-[#020c06] flex items-center justify-between px-4 overflow-hidden">
-        <!-- Left Torch -->
         <div class="hidden sm:flex flex-col items-center z-10"><div class="w-5 h-7 rounded-full bg-gradient-to-t from-orange-600 via-amber-400 to-yellow-200 blur-[1px]"></div><div class="w-2 h-14 bg-amber-900 rounded-b"></div></div>
-        <!-- Left Fighter Ape (Red Cap + Bat) -->
         <div class="w-36 h-36 md:w-40 md:h-40 shrink-0">${drawApeArt({ shirt: "#dc2626", hat: "cap", glass: "#22c55e", weapon: "bat" })}</div>
-        <!-- Glowing VS -->
         <div class="z-10 text-center px-1"><span class="font-comic text-5xl md:text-6xl text-transparent bg-clip-text bg-gradient-to-b from-yellow-200 via-amber-400 to-orange-600 drop-shadow-[0_0_20px_rgba(245,158,11,0.9)]">VS</span></div>
-        <!-- Right Fighter Ape (Purple Hair + Knife) -->
         <div class="w-36 h-36 md:w-40 md:h-40 shrink-0">${drawApeArt({ shirt: "#334155", hat: "purple", glass: "#c084fc", weapon: "knife" })}</div>
-        <!-- Right Torch -->
         <div class="hidden sm:flex flex-col items-center z-10"><div class="w-5 h-7 rounded-full bg-gradient-to-t from-orange-600 via-amber-400 to-yellow-200 blur-[1px]"></div><div class="w-2 h-14 bg-amber-900 rounded-b"></div></div>
       </div>`;
 
@@ -459,17 +490,11 @@
 
     function getActiveAllowlist() {
       if (Object.keys(LOCKED_ALLOWLIST).length > 0) return LOCKED_ALLOWLIST;
-      try {
-        const saved = JSON.parse(localStorage.getItem("haxed_allowlist") || "{}");
-        if (Object.keys(saved).length > 0) return saved;
-      } catch {}
+      try { const s = JSON.parse(localStorage.getItem("haxed_allowlist") || "{}"); if (Object.keys(s).length > 0) return s; } catch {}
       return null;
     }
 
-    function getIpfsUrl(cid, idx = 0) {
-      if (!cid) return "";
-      return cid.startsWith("http") ? cid : IPFS_GWS[idx] + cid.replace(/^ipfs:\/\//, "");
-    }
+    function getIpfsUrl(cid, idx = 0) { return !cid ? "" : cid.startsWith("http") ? cid : IPFS_GWS[idx] + cid.replace(/^ipfs:\/\//, ""); }
 
     function mediaHtml(imgCid, seed = 0, videoCid = "") {
       if (!imgCid && videoCid) return `<video src="${getIpfsUrl(videoCid, 0)}" autoplay loop muted playsinline class="w-full h-full object-cover"></video>`;
@@ -485,8 +510,7 @@
     async function fetchAtomic(path) {
       for (const base of AA_ENDPOINTS) {
         try {
-          const ctrl = new AbortController();
-          const t = setTimeout(() => ctrl.abort(), 5500);
+          const ctrl = new AbortController(), t = setTimeout(() => ctrl.abort(), 5500);
           const res = await fetch(base + path, { signal: ctrl.signal });
           clearTimeout(t);
           if (res.ok) { const j = await res.json(); if (j && j.success) return j.data; }
@@ -501,14 +525,7 @@
       if (rar.includes("legend") || (issued > 0 && issued <= 10)) { rarity = "LEGENDARY"; atk = 420; hp = 1200; }
       else if (rar.includes("epic") || (issued > 10 && issued <= 35)) { rarity = "EPIC"; atk = 260; hp = 780; }
       else if (rar.includes("rare") || (issued > 35 && issued <= 100)) { rarity = "RARE"; atk = 180; hp = 520; }
-      return {
-        name: d.name || ("Haxed Ape #" + idNum),
-        img: d.img || d.image || d.backimg || "",
-        video: d.video || "",
-        rarity, ...RARITY_STYLES[rarity],
-        atk: Number(d.attack || d.atk || atk),
-        hp: Number(d.hp || d.health || hp)
-      };
+      return { name: d.name || ("Haxed Ape #" + idNum), img: d.img || d.image || d.backimg || "", video: d.video || "", rarity, ...RARITY_STYLES[rarity], atk: Number(d.attack || d.atk || atk), hp: Number(d.hp || d.health || hp) };
     }
 
     let allTemplates = [], playableTemplates = [], inventory = [], balance = 0, pendingReward = 0;
@@ -520,18 +537,13 @@
         const list = await fetchAtomic(`/atomicassets/v1/templates?collection_name=${COLLECTION}&page=1&limit=100&order=desc&sort=created`);
         allTemplates = list.map((t, i) => ({ id: String(t.template_id), seed: i, issued: t.issued_supply, ...defaultStats(t.immutable_data, t.template_id, t.issued_supply) }));
         applyAllowlistToCollection();
-      } catch {
-        document.getElementById("api-status").innerText = "Network slow — using preview cards";
-      }
+      } catch { document.getElementById("api-status").innerText = "Network slow — using preview cards"; }
     }
 
     function applyAllowlistToCollection() {
       const allow = getActiveAllowlist();
       if (allow) {
-        playableTemplates = allTemplates.filter(t => allow[t.id]).map(t => {
-          const cfg = allow[t.id];
-          return { ...t, rarity: cfg.rarity, atk: Number(cfg.atk), hp: Number(cfg.hp), ...RARITY_STYLES[cfg.rarity] };
-        });
+        playableTemplates = allTemplates.filter(t => allow[t.id]).map(t => { const cfg = allow[t.id]; return { ...t, rarity: cfg.rarity, atk: Number(cfg.atk), hp: Number(cfg.hp), ...RARITY_STYLES[cfg.rarity] }; });
         document.getElementById("filter-note").innerHTML = `Showing <b class="text-lime-300">${playableTemplates.length}</b> creator-selected battle cards from your collection.`;
       } else {
         playableTemplates = allTemplates.slice(0, 4);
@@ -547,34 +559,21 @@
       document.getElementById("wallet-btn").innerText = currentWallet;
       document.getElementById("inv-owner").innerText = currentWallet;
       lb[3].name = currentWallet; renderLB();
-
       try {
-        const r = await fetch("https://wax.greymass.com/v1/chain/get_currency_balance", {
-          method: "POST", headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ code: "eosio.token", account: currentWallet, symbol: "WAX" })
-        });
-        const b = await r.json();
-        document.getElementById("chain-wax").innerText = (b && b[0]) ? b[0] : "0.00 WAX";
+        const r = await fetch("https://wax.greymass.com/v1/chain/get_currency_balance", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ code: "eosio.token", account: currentWallet, symbol: "WAX" }) });
+        const b = await r.json(); document.getElementById("chain-wax").innerText = (b && b[0]) ? b[0] : "0.00 WAX";
       } catch { document.getElementById("chain-wax").innerText = "WAX"; }
-
       try {
         const assets = await fetchAtomic(`/atomicassets/v1/assets?collection_name=${COLLECTION}&owner=${currentWallet}&page=1&limit=100`);
         const allow = getActiveAllowlist();
         const eligible = allow ? assets.filter(a => a.template && allow[String(a.template.template_id)]) : assets;
-
         if (eligible.length > 0) {
           inventory = eligible.map((a, i) => {
             const tid = a.template ? String(a.template.template_id) : "";
             const base = defaultStats(a.data || (a.template && a.template.immutable_data), a.template_mint || a.asset_id, a.template && a.template.issued_supply);
             const cfg = allow && allow[tid] ? allow[tid] : null;
             const rarity = cfg ? cfg.rarity : base.rarity;
-            return {
-              uid: "#" + (a.template_mint || a.asset_id.slice(-4)),
-              seed: i, ...base, rarity, ...RARITY_STYLES[rarity],
-              atk: cfg ? Number(cfg.atk) : base.atk,
-              hp: cfg ? Number(cfg.hp) : base.hp,
-              inDeck: i < 3, staked: i === 3
-            };
+            return { uid: "#" + (a.template_mint || a.asset_id.slice(-4)), seed: i, ...base, rarity, ...RARITY_STYLES[rarity], atk: cfg ? Number(cfg.atk) : base.atk, hp: cfg ? Number(cfg.hp) : base.hp, inDeck: i < 3, staked: i === 3 };
           });
           document.getElementById("inv-subtitle").innerHTML = `Loaded <b class="text-lime-300">${eligible.length}</b> eligible game cards from <b>${currentWallet}</b> (${assets.length} total NFTs in wallet).`;
         } else {
@@ -582,9 +581,7 @@
           document.getElementById("inv-subtitle").innerHTML = `No selected battle cards found in <b>${currentWallet}</b> — loaded practice cards for testing.`;
         }
         renderVault();
-      } catch {
-        document.getElementById("inv-subtitle").innerText = "Unable to load wallet NFTs right now. Please refresh.";
-      }
+      } catch { document.getElementById("inv-subtitle").innerText = "Unable to load wallet NFTs right now. Please refresh."; }
     }
 
     const swordSvg = `<svg class="w-3.5 h-3.5 inline text-lime-300" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M14.5 17.5L3 6V3h3l11.5 11.5M19 5L5 19"/></svg>`;
@@ -593,11 +590,7 @@
     function renderShowcase() {
       document.getElementById("cards-row").innerHTML = playableTemplates.slice(0, 4).map(c => `
         <div class="rounded-xl bg-[#051b10] border-2 ${c.border} p-2.5 shadow-lg hover:scale-[1.02] transition">
-          <div class="h-36 rounded-lg overflow-hidden relative mb-2">
-            ${mediaHtml(c.img, c.seed, c.video)}
-            <span class="absolute top-1.5 left-1.5 bg-black/75 p-1 rounded z-20">${swordSvg}</span>
-            <span class="absolute bottom-1.5 left-1.5 ${c.pill} text-black font-tech font-bold text-[9px] px-2 py-0.5 rounded-full z-20">${c.rarity}</span>
-          </div>
+          <div class="h-36 rounded-lg overflow-hidden relative mb-2">${mediaHtml(c.img, c.seed, c.video)}<span class="absolute top-1.5 left-1.5 bg-black/75 p-1 rounded z-20">${swordSvg}</span><span class="absolute bottom-1.5 left-1.5 ${c.pill} text-black font-tech font-bold text-[9px] px-2 py-0.5 rounded-full z-20">${c.rarity}</span></div>
           <h4 class="font-tech font-bold text-xs text-white truncate">${c.name}</h4>
           <div class="flex justify-between text-xs font-tech mt-1 text-gray-200"><span class="flex items-center gap-1">${swordSvg} ${c.atk}</span><span class="flex items-center gap-1">${heartSvg} ${c.hp}</span></div>
         </div>`).join("");
@@ -618,19 +611,7 @@
       document.getElementById("picker-modal").classList.remove("hidden");
       document.getElementById("picker-grid").innerHTML = allTemplates.map(t => {
         const cfg = allow[t.id], checked = !!cfg, rar = cfg ? cfg.rarity : t.rarity, atk = cfg ? cfg.atk : t.atk, hp = cfg ? cfg.hp : t.hp;
-        return `
-        <div class="rounded-xl bg-black/50 border ${checked ? 'border-lime-400' : 'border-white/15'} p-3 flex gap-3 items-center">
-          <div class="w-16 h-16 rounded-lg overflow-hidden shrink-0">${mediaHtml(t.img, t.seed, t.video)}</div>
-          <div class="flex-1 min-w-0 space-y-1">
-            <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" class="pick-chk accent-lime-400 w-4 h-4" data-id="${t.id}" ${checked ? 'checked' : ''} onchange="updatePickedCount()"><span class="font-tech font-bold text-xs text-white truncate">${t.name}</span></label>
-            <span class="text-[10px] font-tech text-gray-400 block">Template ID: <b class="text-amber-300">${t.id}</b></span>
-            <div class="grid grid-cols-3 gap-1 text-[10px] font-tech">
-              <select class="pick-rar bg-[#051a0f] border border-white/20 rounded px-1 py-0.5 text-white" data-id="${t.id}">${['COMMON','RARE','EPIC','LEGENDARY'].map(r => `<option value="${r}" ${rar===r?'selected':''}>${r}</option>`).join('')}</select>
-              <input type="number" class="pick-atk bg-[#051a0f] border border-white/20 rounded px-1 py-0.5 text-amber-300" data-id="${t.id}" value="${atk}">
-              <input type="number" class="pick-hp bg-[#051a0f] border border-white/20 rounded px-1 py-0.5 text-lime-300" data-id="${t.id}" value="${hp}">
-            </div>
-          </div>
-        </div>`;
+        return `<div class="rounded-xl bg-black/50 border ${checked ? 'border-lime-400' : 'border-white/15'} p-3 flex gap-3 items-center"><div class="w-16 h-16 rounded-lg overflow-hidden shrink-0">${mediaHtml(t.img, t.seed, t.video)}</div><div class="flex-1 min-w-0 space-y-1"><label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" class="pick-chk accent-lime-400 w-4 h-4" data-id="${t.id}" ${checked ? 'checked' : ''} onchange="updatePickedCount()"><span class="font-tech font-bold text-xs text-white truncate">${t.name}</span></label><span class="text-[10px] font-tech text-gray-400 block">Template ID: <b class="text-amber-300">${t.id}</b></span><div class="grid grid-cols-3 gap-1 text-[10px] font-tech"><select class="pick-rar bg-[#051a0f] border border-white/20 rounded px-1 py-0.5 text-white" data-id="${t.id}">${['COMMON','RARE','EPIC','LEGENDARY'].map(r => `<option value="${r}" ${rar===r?'selected':''}>${r}</option>`).join('')}</select><input type="number" class="pick-atk bg-[#051a0f] border border-white/20 rounded px-1 py-0.5 text-amber-300" data-id="${t.id}" value="${atk}"><input type="number" class="pick-hp bg-[#051a0f] border border-white/20 rounded px-1 py-0.5 text-lime-300" data-id="${t.id}" value="${hp}"></div></div></div>`;
       }).join("");
       updatePickedCount();
     }
@@ -638,10 +619,7 @@
     function updatePickedCount() { document.getElementById("picked-count").innerText = document.querySelectorAll(".pick-chk:checked").length; }
     function collectPickerData() {
       const map = {};
-      document.querySelectorAll(".pick-chk:checked").forEach(el => {
-        const id = el.dataset.id;
-        map[id] = { rarity: document.querySelector(`.pick-rar[data-id="${id}"]`).value, atk: Number(document.querySelector(`.pick-atk[data-id="${id}"]`).value) || 120, hp: Number(document.querySelector(`.pick-hp[data-id="${id}"]`).value) || 350 };
-      });
+      document.querySelectorAll(".pick-chk:checked").forEach(el => { const id = el.dataset.id; map[id] = { rarity: document.querySelector(`.pick-rar[data-id="${id}"]`).value, atk: Number(document.querySelector(`.pick-atk[data-id="${id}"]`).value) || 120, hp: Number(document.querySelector(`.pick-hp[data-id="${id}"]`).value) || 350 }; });
       return map;
     }
     function savePicker() {
@@ -663,27 +641,14 @@
       let slots = "";
       for (let i = 0; i < 3; i++) {
         const c = deck[i];
-        slots += c ? `
-          <div class="bg-black/45 border-2 ${c.border} rounded-xl p-3 flex items-center gap-3">
-            <div class="w-16 h-16 rounded-lg overflow-hidden shrink-0">${mediaHtml(c.img, c.seed, c.video)}</div>
-            <div class="flex-1 min-w-0"><span class="text-[10px] font-tech text-lime-400">${c.uid} • ${c.rarity}</span><h4 class="font-tech font-bold text-xs text-white truncate">${c.name}</h4><p class="text-[11px] font-tech text-gray-300">ATK ${c.atk} • HP ${c.hp}</p></div>
-            <button onclick="toggleDeck('${c.uid}')" class="text-[11px] font-tech px-2 py-1 rounded bg-rose-500/20 text-rose-300 hover:bg-rose-500 hover:text-white">Remove</button>
-          </div>` : `<div class="border-2 border-dashed border-lime-500/25 rounded-xl p-4 flex items-center justify-center text-xs font-tech text-gray-500 h-[88px]">Empty Slot ${i + 1}</div>`;
+        slots += c ? `<div class="bg-black/45 border-2 ${c.border} rounded-xl p-3 flex items-center gap-3"><div class="w-16 h-16 rounded-lg overflow-hidden shrink-0">${mediaHtml(c.img, c.seed, c.video)}</div><div class="flex-1 min-w-0"><span class="text-[10px] font-tech text-lime-400">${c.uid} • ${c.rarity}</span><h4 class="font-tech font-bold text-xs text-white truncate">${c.name}</h4><p class="text-[11px] font-tech text-gray-300">ATK ${c.atk} • HP ${c.hp}</p></div><button onclick="toggleDeck('${c.uid}')" class="text-[11px] font-tech px-2 py-1 rounded bg-rose-500/20 text-rose-300 hover:bg-rose-500 hover:text-white">Remove</button></div>`
+          : `<div class="border-2 border-dashed border-lime-500/25 rounded-xl p-4 flex items-center justify-center text-xs font-tech text-gray-500 h-[88px]">Empty Slot ${i + 1}</div>`;
       }
       document.getElementById("deck-slots").innerHTML = slots;
-
       document.getElementById("inventory-grid").innerHTML = inventory.map(c => `
         <div class="rounded-xl bg-[#051b10] border ${c.staked ? 'border-amber-400' : c.inDeck ? 'border-lime-400' : 'border-white/15'} p-3 flex flex-col justify-between">
-          <div>
-            <div class="h-32 rounded-lg overflow-hidden relative mb-2">${mediaHtml(c.img, c.seed, c.video)}<span class="absolute top-1.5 right-1.5 bg-black/80 text-white font-tech text-[10px] px-1.5 py-0.5 rounded z-20">${c.uid}</span><span class="absolute bottom-1.5 left-1.5 ${c.pill} text-black font-tech font-bold text-[9px] px-2 py-0.5 rounded-full z-20">${c.rarity}</span></div>
-            <h4 class="font-tech font-bold text-xs text-white truncate">${c.name}</h4>
-            <p class="text-[11px] font-tech text-gray-400">ATK ${c.atk} • HP ${c.hp}</p>
-            <p class="text-[10px] font-tech text-amber-300 mt-0.5">Stake: +${c.rate.toFixed(2)} WAX/min</p>
-          </div>
-          <div class="grid grid-cols-2 gap-1.5 mt-3">
-            <button onclick="toggleDeck('${c.uid}')" class="py-1.5 rounded font-tech font-bold text-[10px] ${c.inDeck ? 'bg-lime-400 text-black' : 'bg-white/10 text-gray-200 hover:bg-lime-400/30'}">${c.inDeck ? 'IN DECK' : '+ DECK'}</button>
-            <button onclick="toggleStake('${c.uid}')" class="py-1.5 rounded font-tech font-bold text-[10px] ${c.staked ? 'bg-amber-400 text-black' : 'bg-white/10 text-amber-300 hover:bg-amber-400/30'}">${c.staked ? 'UNSTAKE' : 'STAKE'}</button>
-          </div>
+          <div><div class="h-32 rounded-lg overflow-hidden relative mb-2">${mediaHtml(c.img, c.seed, c.video)}<span class="absolute top-1.5 right-1.5 bg-black/80 text-white font-tech text-[10px] px-1.5 py-0.5 rounded z-20">${c.uid}</span><span class="absolute bottom-1.5 left-1.5 ${c.pill} text-black font-tech font-bold text-[9px] px-2 py-0.5 rounded-full z-20">${c.rarity}</span></div><h4 class="font-tech font-bold text-xs text-white truncate">${c.name}</h4><p class="text-[11px] font-tech text-gray-400">ATK ${c.atk} • HP ${c.hp}</p><p class="text-[10px] font-tech text-amber-300 mt-0.5">Stake: +${c.rate.toFixed(2)} WAX/min</p></div>
+          <div class="grid grid-cols-2 gap-1.5 mt-3"><button onclick="toggleDeck('${c.uid}')" class="py-1.5 rounded font-tech font-bold text-[10px] ${c.inDeck ? 'bg-lime-400 text-black' : 'bg-white/10 text-gray-200 hover:bg-lime-400/30'}">${c.inDeck ? 'IN DECK' : '+ DECK'}</button><button onclick="toggleStake('${c.uid}')" class="py-1.5 rounded font-tech font-bold text-[10px] ${c.staked ? 'bg-amber-400 text-black' : 'bg-white/10 text-amber-300 hover:bg-amber-400/30'}">${c.staked ? 'UNSTAKE' : 'STAKE'}</button></div>
         </div>`).join("");
       document.getElementById("stake-rate").innerText = inventory.filter(c => c.staked).reduce((s, c) => s + c.rate, 0).toFixed(2) + " WAX/min";
     }
@@ -694,53 +659,24 @@
       if (!c.inDeck && inventory.filter(x => x.inDeck).length >= 3) return alert("You can select up to 3 cards in your Battle Deck!");
       c.inDeck = !c.inDeck; renderVault();
     }
+    function toggleStake(uid) { const c = inventory.find(x => x.uid === uid); if (!c.staked && c.inDeck) c.inDeck = false; c.staked = !c.staked; renderVault(); }
 
-    function toggleStake(uid) {
-      const c = inventory.find(x => x.uid === uid);
-      if (!c.staked && c.inDeck) c.inDeck = false;
-      c.staked = !c.staked; renderVault();
-    }
+    setInterval(() => { const p = inventory.filter(c => c.staked).reduce((s, c) => s + c.rate, 0) / 60; if (p > 0) { pendingReward += p; document.getElementById("pending-reward").innerText = pendingReward.toFixed(4) + " WAX"; } }, 1000);
+    function claimRewards() { if (pendingReward <= 0) return; balance += pendingReward; lb[3].wax += pendingReward; pendingReward = 0; document.getElementById("pending-reward").innerText = "0.0000 WAX"; updateBalanceUI(); renderLB(); }
+    function updateBalanceUI() { document.getElementById("nav-bal").innerText = balance.toFixed(2) + " WAX"; document.getElementById("modal-bal").innerText = balance.toFixed(2); }
 
-    setInterval(() => {
-      const perSec = inventory.filter(c => c.staked).reduce((s, c) => s + c.rate, 0) / 60;
-      if (perSec > 0) { pendingReward += perSec; document.getElementById("pending-reward").innerText = pendingReward.toFixed(4) + " WAX"; }
-    }, 1000);
-
-    function claimRewards() {
-      if (pendingReward <= 0) return;
-      balance += pendingReward; lb[3].wax += pendingReward; pendingReward = 0;
-      document.getElementById("pending-reward").innerText = "0.0000 WAX";
-      updateBalanceUI(); renderLB();
-    }
-
-    function updateBalanceUI() {
-      document.getElementById("nav-bal").innerText = balance.toFixed(2) + " WAX";
-      document.getElementById("modal-bal").innerText = balance.toFixed(2);
-    }
-
-    function openGameModal() {
-      if (inventory.filter(c => c.inDeck).length === 0) return alert("Please add at least 1 card to your Battle Deck!");
-      document.getElementById("game-modal").classList.remove("hidden"); start3v3();
-    }
+    function openGameModal() { if (inventory.filter(c => c.inDeck).length === 0) return alert("Please add at least 1 card to your Battle Deck!"); document.getElementById("game-modal").classList.remove("hidden"); start3v3(); }
     function closeGameModal() { document.getElementById("game-modal").classList.add("hidden"); }
 
     function start3v3() {
-      const deck = inventory.filter(c => c.inDeck);
-      const pool = playableTemplates.length ? playableTemplates : inventory;
+      const deck = inventory.filter(c => c.inDeck), pool = playableTemplates.length ? playableTemplates : inventory;
       pTeam = deck.map(c => ({ ...c, curHp: c.hp }));
-      eTeam = Array.from({ length: pTeam.length }, (_, i) => {
-        const t = pool[Math.floor(Math.random() * pool.length)];
-        return { ...t, uid: "#OPP-" + (i + 1), curHp: Math.round(t.hp * 0.9), maxHp: Math.round(t.hp * 0.9), atk: Math.round(t.atk * 0.85) };
-      });
+      eTeam = Array.from({ length: pTeam.length }, (_, i) => { const t = pool[Math.floor(Math.random() * pool.length)]; return { ...t, uid: "#OPP-" + (i + 1), curHp: Math.round(t.hp * 0.9), maxHp: Math.round(t.hp * 0.9), atk: Math.round(t.atk * 0.85) }; });
       pIdx = 0; eIdx = 0; skillReady = true; battleOver = false;
-      document.getElementById("battle-log").innerText = "3v3 Battle started! Click ATTACK CARD or switch cards anytime.";
-      updateBattleUI();
+      document.getElementById("battle-log").innerText = "3v3 Battle started! Click ATTACK CARD or switch cards anytime."; updateBattleUI();
     }
 
-    function switchPlayerCard(i) {
-      if (battleOver || pTeam[i].curHp <= 0 || i === pIdx) return;
-      pIdx = i; document.getElementById("battle-log").innerText = `Switched to ${pTeam[pIdx].name}!`; updateBattleUI();
-    }
+    function switchPlayerCard(i) { if (battleOver || pTeam[i].curHp <= 0 || i === pIdx) return; pIdx = i; document.getElementById("battle-log").innerText = `Switched to ${pTeam[pIdx].name}!`; updateBattleUI(); }
 
     function playTurn(isSpecial) {
       if (battleOver) return start3v3();
@@ -751,10 +687,7 @@
       let msg = `${p.name} dealt ${pd} damage! `;
       if (e.curHp === 0) {
         const nE = eTeam.findIndex(c => c.curHp > 0);
-        if (nE === -1) {
-          battleOver = true; balance += 1.5; lb[3].wins += 1; lb[3].wax += 1.5; updateBalanceUI(); renderLB();
-          document.getElementById("battle-log").innerText = `VICTORY! You defeated all opponent cards and earned +1.5 WAX!`; updateBattleUI(); return;
-        }
+        if (nE === -1) { battleOver = true; balance += 1.5; lb[3].wins += 1; lb[3].wax += 1.5; updateBalanceUI(); renderLB(); document.getElementById("battle-log").innerText = `VICTORY! You defeated all opponent cards and earned +1.5 WAX!`; updateBattleUI(); return; }
         eIdx = nE; msg += `Opponent sent out ${eTeam[eIdx].name}!`;
       } else {
         const ed = Math.round(e.atk * (0.85 + Math.random() * 0.3));
@@ -770,18 +703,9 @@
 
     function updateBattleUI() {
       const p = pTeam[pIdx], e = eTeam[eIdx];
-      document.getElementById("p-art").innerHTML = mediaHtml(p.img, p.seed, p.video);
-      document.getElementById("p-name").innerText = `${p.name} (${p.uid})`;
-      document.getElementById("p-atk").innerText = p.atk;
-      document.getElementById("p-hp").innerText = p.curHp;
-      document.getElementById("p-bar").style.width = (p.curHp / p.hp) * 100 + "%";
-      document.getElementById("e-art").innerHTML = mediaHtml(e.img, e.seed, e.video);
-      document.getElementById("e-name").innerText = `${e.name} (${e.uid})`;
-      document.getElementById("e-atk").innerText = e.atk;
-      document.getElementById("e-hp").innerText = e.curHp;
-      document.getElementById("e-bar").style.width = (e.curHp / e.maxHp) * 100 + "%";
-      const sBtn = document.getElementById("skill-btn");
-      sBtn.disabled = !skillReady; sBtn.innerText = skillReady ? "SPECIAL SKILL (1.5x)" : "RECHARGING";
+      document.getElementById("p-art").innerHTML = mediaHtml(p.img, p.seed, p.video); document.getElementById("p-name").innerText = `${p.name} (${p.uid})`; document.getElementById("p-atk").innerText = p.atk; document.getElementById("p-hp").innerText = p.curHp; document.getElementById("p-bar").style.width = (p.curHp / p.hp) * 100 + "%";
+      document.getElementById("e-art").innerHTML = mediaHtml(e.img, e.seed, e.video); document.getElementById("e-name").innerText = `${e.name} (${e.uid})`; document.getElementById("e-atk").innerText = e.atk; document.getElementById("e-hp").innerText = e.curHp; document.getElementById("e-bar").style.width = (e.curHp / e.maxHp) * 100 + "%";
+      const sBtn = document.getElementById("skill-btn"); sBtn.disabled = !skillReady; sBtn.innerText = skillReady ? "SPECIAL SKILL (1.5x)" : "RECHARGING";
       sBtn.className = skillReady ? "w-full py-2.5 rounded-lg border border-amber-400 text-amber-300 hover:bg-amber-400 hover:text-black font-tech font-bold text-xs" : "w-full py-2.5 rounded-lg border border-gray-600 text-gray-500 font-tech font-bold text-xs cursor-not-allowed";
       document.getElementById("p-team-strip").innerHTML = pTeam.map((c, i) => `<div onclick="switchPlayerCard(${i})" class="cursor-pointer p-1.5 rounded-lg border ${i === pIdx ? 'border-lime-400 bg-lime-400/15' : 'border-white/10 bg-black/40'} ${c.curHp === 0 ? 'opacity-35 grayscale' : ''}"><div class="text-[10px] font-tech font-bold text-white truncate">${c.name}</div><div class="text-[9px] font-tech text-lime-300">HP: ${c.curHp}</div></div>`).join("");
       document.getElementById("e-team-strip").innerHTML = eTeam.map((c, i) => `<div class="p-1.5 rounded-lg border ${i === eIdx ? 'border-rose-400 bg-rose-500/15' : 'border-white/10 bg-black/40'} ${c.curHp === 0 ? 'opacity-35 grayscale' : ''}"><div class="text-[10px] font-tech font-bold text-white truncate">${c.name}</div><div class="text-[9px] font-tech text-rose-300">HP: ${c.curHp}</div></div>`).join("");
@@ -793,10 +717,7 @@
     }
 
     function openWalletModal() { document.getElementById("wallet-modal").classList.remove("hidden"); }
-    function applyWallet() {
-      const v = document.getElementById("wallet-input").value.trim(); if (!v) return;
-      document.getElementById("wallet-modal").classList.add("hidden"); loadWalletData(v);
-    }
+    function applyWallet() { const v = document.getElementById("wallet-input").value.trim(); if (!v) return; document.getElementById("wallet-modal").classList.add("hidden"); loadWalletData(v); }
 
     (async function init() { await loadCollection(); await loadWalletData(currentWallet); })();
   </script>
